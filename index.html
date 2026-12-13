@@ -250,7 +250,6 @@ body.bg3 .rays{display:block}
 </div>
 <div class="total"><div>إجمالي الزَّكَاة الوَاجِبَة</div><div class="n" id="tot">0</div><div id="status" class="muted"></div></div>
 <div class="bar" style="justify-content:center;margin-top:16px">
-<button class="btn o" style="color:var(--cream);border-color:var(--gold2)" data-share><svg viewBox="0 0 24 24" width="16" height="16" style="vertical-align:-3px" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> مشاركة</button>
 <button class="btn g" id="printBtn">🖨 طباعة / حفظ PDF</button>
 <button class="btn o" style="color:var(--cream);border-color:var(--gold2)" id="reset">مسح البيانات</button>
 </div>
@@ -344,9 +343,9 @@ const showDate=()=>{const v=$('date').value;if(!v)return;const d=new Date(v+'T00
 $('dateChip').onclick=()=>{const i=$('date');try{i.showPicker()}catch(e){i.focus();i.click()}};$('dateChip').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();$('dateChip').click()}};
 $('date').addEventListener('change',()=>{showDate();calc()});showDate();
 const toast=m=>{let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.append(t)}t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)};
-document.querySelectorAll('[data-share]').forEach(b=>b.onclick=async()=>{const d={title:'زَكَاتِي',text:'احسب زكاة ذهبك وفضتك ونقدك مجانًا بأسعار اليوم 🌙',url:location.origin+'/'};
+document.querySelectorAll('[data-share]').forEach(b=>b.onclick=async()=>{const d={title:'زَكَاتِي',text:'🌙 احسب زكاتك مجانًا مع «زكاتي»\nذهب وفضة ونقد بأسعار اليوم، في أقل من دقيقة، وبياناتك بتفضل على جهازك.',url:location.origin+'/'};
  if(navigator.share){try{await navigator.share(d)}catch(e){}return}
- try{await navigator.clipboard.writeText(d.text+' '+d.url);toast('✓ اتنسخ رابط الموقع')}catch(e){prompt('انسخ الرابط:',d.url)}});
+ try{await navigator.clipboard.writeText(d.text+'\n'+d.url);toast('✓ اتنسخ رابط الموقع')}catch(e){prompt('انسخ الرابط:',d.url)}});
 $('moon').onclick=$('sun').onclick=()=>document.body.classList.toggle('day');
 const stamp=()=>$('ptime').textContent='تاريخ ووقت الحساب: '+new Date().toLocaleString('ar-EG',{dateStyle:'full',timeStyle:'short'});
 window.addEventListener('beforeprint',stamp);$('printBtn').onclick=()=>{stamp();print()};
