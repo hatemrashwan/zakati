@@ -81,8 +81,17 @@ input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 
 footer{text-align:center;padding:24px 14px 40px;font-size:13px;opacity:.75}
 @media(max-width:620px){.row{grid-template-columns:1fr 1fr}.row .val{grid-column:1}.grid{grid-template-columns:1fr 1fr}.bar{gap:8px}.btn{padding:9px 14px}}
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
-@media print{*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}header,footer,.card:not(.res),.res .bar{display:none!important}body{background:var(--cream)}main{margin:0 auto;padding:0}.res{opacity:1!important;transform:none!important;box-shadow:none;break-inside:avoid}.res .print-head{display:block!important}}
-.print-head{display:none;text-align:center;font-size:22px;font-weight:800;color:#fff;margin-bottom:10px}
+.print-cover,.ptime{display:none}
+@page{size:A4;margin:10mm}
+@media print{*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;animation:none!important;transition:none!important}
+header,footer,.card:not(.res),.res .bar,.res .note,.res h2{display:none!important}
+html,body{background:#fff}main{max-width:none;margin:0;padding:0}
+.print-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8mm;height:128mm;border-radius:8mm;margin-bottom:6mm;background:radial-gradient(ellipse at 50% 120%,rgba(122,74,34,.55),transparent 55%),linear-gradient(180deg,#0B0714,#1A1024 45%,#2A1A10)}
+.pc-coin{width:56mm;height:56mm;border-radius:50%;display:grid;place-items:center;font-size:15mm;font-weight:800;color:#7A5410;background:radial-gradient(circle at 35% 28%,#FFF6CC,#F6D768 30%,#E0B437 62%,#B88A1A);box-shadow:inset 0 0 0 2.5mm #C99A24,inset 0 0 0 3.3mm #F7DC7A,inset 0 0 0 4.6mm #B8891C,0 0 10mm rgba(242,207,99,.6)}
+.pc-name{font-size:24mm;font-weight:800;line-height:1.1;color:#fff;text-shadow:0 0 2mm #fff,0 0 6mm rgba(242,207,99,.6)}
+.res{opacity:1!important;transform:none!important;box-shadow:none;margin:0;padding:6mm;break-inside:avoid;font-size:12px}
+.res .pool{padding:4mm}.res .total{margin-top:4mm;padding:4mm}.res .total .n{font-size:30px}
+.ptime{display:block!important;text-align:center;color:var(--gold2);font-weight:700;margin-bottom:4mm;font-size:13px}}
 /* custom oval dropdown */
 .dd{position:relative}
 .dd select{display:none}
@@ -113,8 +122,23 @@ body.ag header h1{color:var(--gold2);text-shadow:0 0 6px rgba(242,207,99,.9),0 0
 header>*{position:relative;z-index:1}
 body.bg1 header{background:radial-gradient(ellipse at 50% 125%,rgba(122,74,34,.55) 0%,transparent 55%),linear-gradient(180deg,#0B0714,#1A1024 45%,#2A1A10 100%)}
 body.bg1 .moon{display:block}
-.moon{display:none;position:absolute;top:18px;left:12%;width:54px;height:54px;border-radius:50%;box-shadow:-12px 6px 0 0 #F2CF63;filter:drop-shadow(0 0 12px rgba(242,207,99,.7));z-index:0}
-body.bg1 .sparks{position:absolute;inset:0;z-index:0}.sparks i{width:3px;height:3px;background:#fff;animation:twinkle 3s ease-in-out infinite}
+.moon{display:none;position:absolute;top:18px;left:12%;width:54px;height:54px;border-radius:50%;box-shadow:-12px 6px 0 0 #F2CF63;filter:drop-shadow(0 0 12px rgba(242,207,99,.7));z-index:2!important;cursor:pointer;transition:transform .3s}
+.moon:hover,.sun:hover{transform:scale(1.1)}
+.sun,.birds{display:none}
+body.bg1.day header{background:radial-gradient(circle at 12% 22%,rgba(255,236,170,.9),transparent 30%),linear-gradient(180deg,#5DB3E6 0%,#9FD4EE 55%,#F6E2B3 100%)}
+body.bg1.day .moon,body.bg1.day .sparks{display:none}
+body.bg1.day .sun{display:block;position:absolute;top:14px;left:11%;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle,#FFF7C9,#FFD54A 60%,#F4B400);box-shadow:0 0 24px 8px rgba(255,213,74,.75),0 0 70px 20px rgba(255,230,150,.45);z-index:2!important;cursor:pointer;animation:sunpulse 4s ease-in-out infinite;transition:transform .3s}
+@keyframes sunpulse{50%{box-shadow:0 0 34px 12px rgba(255,213,74,.9),0 0 90px 30px rgba(255,230,150,.55)}}
+body.bg1.day .birds{display:block;position:absolute;inset:0;z-index:0!important;pointer-events:none}
+.birds i{position:absolute;width:22px;height:10px;animation:fly linear infinite}
+.birds i::before,.birds i::after{content:"";position:absolute;top:0;width:12px;height:8px;border-top:2.5px solid #3E2717;border-radius:50% 50% 0 0;animation:flap .5s ease-in-out infinite alternate}
+.birds i::before{left:0;transform-origin:right bottom}.birds i::after{right:0;transform-origin:left bottom}
+@keyframes flap{to{transform:scaleY(.4)}}
+@keyframes fly{from{transform:translateX(-10vw)}to{transform:translateX(110vw)}}
+.birds i:nth-child(1){top:20%;animation-duration:18s}.birds i:nth-child(2){top:30%;animation-duration:23s;animation-delay:-8s;scale:.8}.birds i:nth-child(3){top:14%;animation-duration:27s;animation-delay:-15s;scale:.65}.birds i:nth-child(4){top:38%;animation-duration:21s;animation-delay:-4s;scale:.7}
+body.day header h1{text-shadow:0 0 6px rgba(255,255,255,.9),0 2px 10px rgba(62,39,23,.55),0 0 30px rgba(242,207,99,.5)}
+body.day header p{color:#3E2717;opacity:.9;font-weight:500}
+body.bg1 .sparks i{width:3px;height:3px;background:#fff;animation:twinkle 3s ease-in-out infinite}
 @keyframes twinkle{50%{opacity:.15}}
 body.bg2 header{background-color:#4A2F1C;background-image:radial-gradient(circle at 50% 35%,rgba(242,207,99,.28),transparent 55%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23D4A72C' stroke-opacity='.18' stroke-width='1.2'%3E%3Cpath d='M40 4l10 26 26 10-26 10-10 26-10-26L4 40l26-10z'/%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3C/g%3E%3C/svg%3E")}
 body.bg3 header{background:repeating-conic-gradient(from 0deg at 50% 32%,rgba(242,207,99,.13) 0 6deg,transparent 6deg 18deg),radial-gradient(circle at 50% 32%,#9C6B2E,#5B3A24 45%,#2E1D10)}
@@ -126,7 +150,7 @@ body.bg3 .rays{display:block}
 </head>
 <body>
 <header>
-<div class="rays"></div><div class="moon"></div><div class="sparks" id="sparks"></div>
+<div class="rays"></div><div class="moon" id="moon" title="نهار / ليل"></div><div class="sun" id="sun" title="نهار / ليل"></div><div class="birds"><i></i><i></i><i></i><i></i></div><div class="sparks" id="sparks"></div>
 <div class="halo" id="halo" title="اضغط على العملة"><div class="scene"><div class="coin" id="coin"><div class="face f">زكاة</div><div class="face b">٢.٥٪</div></div></div></div>
 <h1>زَكَاتِي</h1>
 <p>احسب زكاة ذهبك وفضتك ونقدك بأسعار اليوم، مجانًا ومن غير تسجيل</p>
@@ -134,7 +158,7 @@ body.bg3 .rays{display:block}
 <main>
 
 <section class="card">
-<h2><b>١</b>الأَسْعَارُ وَالإِعْدَادَات</h2>
+<h2><b>١</b>الأَسْعَار والإعدادات</h2>
 <div class="grid">
 <div><label>سعر جرام الذهب عيار 24 (جنيه)</label><input type="number" step="any" id="pGold"></div>
 <div><label>سعر جرام الفضة 999 (جنيه)</label><input type="number" step="any" id="pSilver"></div>
@@ -156,7 +180,7 @@ body.bg3 .rays{display:block}
 </section>
 
 <section class="card">
-<h2><b>٢</b>الذَّهَب</h2>
+<h2><b>٢</b>الذهَب</h2>
 <p class="hint">لو عندك ذهب من أعيرة مختلفة، أضِف كل عيار في سطر لوحده.</p>
 <div id="gold"></div>
 <button class="btn o" data-add="gold">+ إضافة ذهب</button>
@@ -171,7 +195,7 @@ body.bg3 .rays{display:block}
 </section>
 
 <section class="card">
-<h2><b>٤</b>النَّقْدُ السَّائِل</h2>
+<h2><b>٤</b>النقد السَّائِل</h2>
 <div id="cash"></div>
 <button class="btn o" data-add="cash">+ إضافة مبلغ</button>
 <div class="sum"><span>إجمالي النقد بالجنيه</span><span id="cV">0</span></div>
@@ -190,23 +214,24 @@ body.bg3 .rays{display:block}
 <p class="muted" style="margin-top:6px">يرى كثير من الفقهاء خصم الدين الحالّ من الوعاء، وبعضهم لا يرى ذلك.</p>
 </section>
 
+<div class="print-cover"><div class="pc-coin">زكاة</div><div class="pc-name">زَكَاتِي</div></div>
 <section class="card res" id="result">
-<div class="print-head">زَكَاتِي</div><h2><b>✓</b>النَّتِيجَة</h2>
+<div class="ptime" id="ptime"></div><h2><b>✓</b>النَّتِيجَة</h2>
 <div class="pools">
-<div class="pool"><h3>وِعَاءُ الذَّهَب</h3>
+<div class="pool"><h3>وِعَاء الذهَب</h3>
 <div class="line"><span>قيمة الذهب</span><b id="rG">0</b></div>
-<div class="line"><span>نِصَابُ الذَّهَب</span><b id="rGN">0</b></div>
+<div class="line"><span>نِصَاب الذهَب</span><b id="rGN">0</b></div>
 <div class="meter"><i id="mG"></i></div>
 <div class="line"><span id="tG"></span><b id="zG">0</b></div></div>
-<div class="pool"><h3>وِعَاءُ الفِضَّةِ وَالنَّقْدِ وَالدُّيُون</h3>
+<div class="pool"><h3>وِعَاء الفِضَّة والنقد والدُّيُون</h3>
 <div class="line"><span>إجمالي الوعاء</span><b id="rS">0</b></div>
-<div class="line"><span>نِصَابُ الفِضَّة</span><b id="rSN">0</b></div>
+<div class="line"><span>نِصَاب الفِضَّة</span><b id="rSN">0</b></div>
 <div class="meter ag"><i id="mS"></i></div>
 <div class="line"><span id="tS"></span><b id="zS">0</b></div></div>
 </div>
-<div class="total"><div>إِجْمَالِيُّ الزَّكَاةِ الوَاجِبَة</div><div class="n" id="tot">0</div><div id="status" class="muted"></div></div>
+<div class="total"><div>إجمالي الزَّكَاة الوَاجِبَة</div><div class="n" id="tot">0</div><div id="status" class="muted"></div></div>
 <div class="bar" style="justify-content:center;margin-top:16px">
-<button class="btn g" onclick="print()">🖨 طباعة / حفظ PDF</button>
+<button class="btn g" id="printBtn">🖨 طباعة / حفظ PDF</button>
 <button class="btn o" style="color:var(--cream);border-color:var(--gold2)" id="reset">مسح البيانات</button>
 </div>
 <p class="note">الذهب يُقارَن بنصاب الذهب وحده، والفضة والنقد والديون تُقارَن بنصاب الفضة، ولا يُضمّ أحد الوعاءين للآخر. تجب الزكاة إذا بلغ الوعاء نصابه وحال عليه الحول الهجري. حليّ الاستعمال الشخصي محل خلاف بين الفقهاء، فأدخلها فقط إن كنت ترى وجوب زكاتها. هذه أداة حسابية ولا تغني عن سؤال جهة الفتوى المعتمدة.</p>
@@ -253,8 +278,8 @@ function calc(){
  const gOk=gN>0&&gV>=gN,sOk=sN>0&&pool>=sN,zG=gOk?gV*rate:0,zS=sOk?pool*rate:0;
  $('rG').textContent=fmt(gV);$('rGN').textContent=fmt(gN);$('rS').textContent=fmt(pool);$('rSN').textContent=fmt(sN);
  $('mG').style.width=Math.min(100,gN?gV/gN*100:0)+'%';$('mS').style.width=Math.min(100,sN?Math.max(0,pool)/sN*100:0)+'%';
- $('tG').innerHTML=gN?(gOk?'<span class="st"><span class="ck">✓</span>بَلَغَ النِّصَاب</span>':'<span class="st" style="opacity:.75">لَمْ يَبْلُغِ النِّصَاب</span>'):'';
- $('tS').innerHTML=sN?(sOk?'<span class="st"><span class="ck ag">✓</span>بَلَغَ النِّصَاب</span>':'<span class="st" style="opacity:.75">لَمْ يَبْلُغِ النِّصَاب</span>'):'';
+ $('tG').innerHTML=gN?(gOk?'<span class="st"><span class="ck">✓</span>بَلَغَ النِّصَاب</span>':'<span class="st" style="opacity:.75">لَمْ يَبْلُغ النِّصَاب</span>'):'';
+ $('tS').innerHTML=sN?(sOk?'<span class="st"><span class="ck ag">✓</span>بَلَغَ النِّصَاب</span>':'<span class="st" style="opacity:.75">لَمْ يَبْلُغ النِّصَاب</span>'):'';
  $('zG').textContent=fmt(zG);$('zS').textContent=fmt(zS);
  count($('tot'),zG+zS);
  $('status').textContent=!(gN&&sN)?'أدخل الأسعار أولًا':gOk&&sOk?'بلغ الذهب والفضة/النقد النصاب':gOk?'الذهب فقط بلغ النصاب':sOk?'الفضة والنقد فقط بلغا النصاب':'لم يبلغ النصاب';
@@ -294,8 +319,12 @@ function enhance(root){root.querySelectorAll('select').forEach(s=>{if(s.parentNo
 document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forEach(d=>d.classList.remove('open')));
 $('halo').onclick=()=>document.body.classList.toggle('ag');
 document.body.classList.add('bg'+(new URLSearchParams(location.search).get('bg')||1));
+// day/night + print
+$('moon').onclick=$('sun').onclick=()=>document.body.classList.toggle('day');
+const stamp=()=>$('ptime').textContent='تاريخ ووقت الحساب: '+new Date().toLocaleString('ar-EG',{dateStyle:'full',timeStyle:'short'});
+window.addEventListener('beforeprint',stamp);$('printBtn').onclick=()=>{stamp();print()};
 // sparks + reveal
-for(let i=0;i<18;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.animationDuration=4+Math.random()*5+'s';s.style.animationDelay=-Math.random()*8+'s';$('sparks').appendChild(s)}
+for(let i=0;i<18;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*90+'%';s.style.animationDuration=4+Math.random()*5+'s';s.style.animationDelay=-Math.random()*8+'s';$('sparks').appendChild(s)}
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.08});
 document.querySelectorAll('.card').forEach(c=>io.observe(c));
 </script>
