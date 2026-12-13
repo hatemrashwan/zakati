@@ -111,7 +111,7 @@ body.ag header h1{color:var(--gold2);text-shadow:0 0 6px rgba(242,207,99,.9),0 0
 .face,.seg,header h1{transition:background .5s,color .5s,text-shadow .5s}
 /* background variants: ?bg=1,2,3 */
 header>*{position:relative;z-index:1}
-body.bg1 header{background:radial-gradient(ellipse at 50% 120%,#7A4A22 0%,transparent 60%),linear-gradient(180deg,#1E1430,#3E2717 75%)}
+body.bg1 header{background:radial-gradient(ellipse at 50% 125%,rgba(122,74,34,.55) 0%,transparent 55%),linear-gradient(180deg,#0B0714,#1A1024 45%,#2A1A10 100%)}
 body.bg1 .moon{display:block}
 .moon{display:none;position:absolute;top:18px;left:12%;width:54px;height:54px;border-radius:50%;box-shadow:-12px 6px 0 0 #F2CF63;filter:drop-shadow(0 0 12px rgba(242,207,99,.7));z-index:0}
 body.bg1 .sparks{position:absolute;inset:0;z-index:0}.sparks i{width:3px;height:3px;background:#fff;animation:twinkle 3s ease-in-out infinite}
@@ -293,7 +293,7 @@ function enhance(root){root.querySelectorAll('select').forEach(s=>{if(s.parentNo
  u.onclick=e=>{const li=e.target.closest('li');if(!li)return;s.value=li.dataset.o;sync();w.classList.remove('open');s.dispatchEvent(new Event('input',{bubbles:true}))}})}
 document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forEach(d=>d.classList.remove('open')));
 $('halo').onclick=()=>document.body.classList.toggle('ag');
-{const bg=new URLSearchParams(location.search).get('bg');if(bg)document.body.classList.add('bg'+bg)}
+document.body.classList.add('bg'+(new URLSearchParams(location.search).get('bg')||1));
 // sparks + reveal
 for(let i=0;i<18;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.animationDuration=4+Math.random()*5+'s';s.style.animationDelay=-Math.random()*8+'s';$('sparks').appendChild(s)}
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.08});
