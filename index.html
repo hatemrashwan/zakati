@@ -85,11 +85,11 @@ footer{text-align:center;padding:24px 14px 40px;font-size:13px;opacity:.75}
 @page{size:A4;margin:10mm}
 @media print{*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;animation:none!important;transition:none!important}
 header,footer,.card:not(.res),.res .bar,.res .note,.res h2{display:none!important}
-html,body{background:#fff}main{max-width:none;margin:0;padding:0}
-.print-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8mm;height:128mm;border-radius:8mm;margin-bottom:6mm;background:radial-gradient(ellipse at 50% 120%,rgba(122,74,34,.55),transparent 55%),linear-gradient(180deg,#0B0714,#1A1024 45%,#2A1A10)}
+html,body{background:#fff;height:auto!important;min-height:0!important;margin:0!important}main{max-width:none;margin:0;padding:0}
+.print-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8mm;height:115mm;border-radius:8mm;margin-bottom:6mm;background:radial-gradient(ellipse at 50% 120%,rgba(122,74,34,.55),transparent 55%),linear-gradient(180deg,#0B0714,#1A1024 45%,#2A1A10)}
 .pc-coin{width:56mm;height:56mm;border-radius:50%;display:grid;place-items:center;font-size:15mm;font-weight:800;color:#7A5410;background:radial-gradient(circle at 35% 28%,#FFF6CC,#F6D768 30%,#E0B437 62%,#B88A1A);box-shadow:inset 0 0 0 2.5mm #C99A24,inset 0 0 0 3.3mm #F7DC7A,inset 0 0 0 4.6mm #B8891C,0 0 10mm rgba(242,207,99,.6)}
 .pc-name{font-size:24mm;font-weight:800;line-height:1.1;color:#fff;text-shadow:0 0 2mm #fff,0 0 6mm rgba(242,207,99,.6)}
-.res{opacity:1!important;transform:none!important;box-shadow:none;margin:0;padding:6mm;break-inside:avoid;font-size:12px}
+.res{opacity:1!important;transform:none!important;box-shadow:none;margin:0!important;page-break-after:avoid;break-after:avoid;padding:6mm;break-inside:avoid;font-size:12px}
 .res .pool{padding:4mm}.res .total{margin-top:4mm;padding:4mm}.res .total .n{font-size:30px}
 .ptime{display:block!important;text-align:center;color:var(--gold2);font-weight:700;margin-bottom:4mm;font-size:13px}}
 /* custom oval dropdown */
@@ -108,6 +108,7 @@ html,body{background:#fff}main{max-width:none;margin:0;padding:0}
 .chk input::after{content:"";position:absolute;top:2px;right:2px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.25s}
 .chk input:checked{background:var(--brown);border-color:var(--brown)}
 .chk input:checked::after{right:20px;background:var(--gold2)}
+.hint.warn{background:rgba(155,59,43,.08);border-right-color:var(--no)}
 .hint{font-size:13px;background:rgba(242,207,99,.18);border-right:3px solid var(--gold);padding:8px 12px;border-radius:10px;margin-bottom:12px}
 /* coin click: silver mode */
 .halo{cursor:pointer}
@@ -171,6 +172,7 @@ body.bg3 .rays{display:block}
 <span class="muted" id="src"></span>
 </div>
 <p class="muted" style="margin-top:8px">الأسعار التلقائية هي السعر العالمي (gold-api.com و open.er-api.com). سعر الصاغة في مصر غالبًا أعلى، فعدّله لو حابب.</p>
+<p class="hint warn" style="margin-top:12px">⏳ <b>تنبيه، شرط الحول:</b> الزكاة تجب على المال اللي عدّى عليه سنة هجرية كاملة (مش ميلادية) من تاريخ امتلاكه وهو بالغ النصاب. لو المال لسه ما كملش سنة هجرية، فمفيش زكاة واجبة عليه دلوقتي.</p>
 <details style="margin-top:10px"><summary class="muted" style="cursor:pointer">إعدادات متقدمة (النصاب والنسبة)</summary>
 <div class="grid" style="margin-top:10px">
 <div><label>نصاب الذهب (جم عيار 24)</label><input type="number" step="any" id="nGold" value="85"></div>
@@ -189,6 +191,7 @@ body.bg3 .rays{display:block}
 
 <section class="card">
 <h2><b>٣</b>الفِضَّة</h2>
+<p class="hint">الفضة المستعملة (المشغولات والإكسسوارات) غالبًا بتكون عيار 925.</p>
 <div id="silver"></div>
 <button class="btn o" data-add="silver">+ إضافة فضة</button>
 <div class="sum"><span>المكافئ فضة نقية: <span id="sW">0</span> جم</span><span id="sV">0</span></div>
