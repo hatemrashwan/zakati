@@ -109,6 +109,11 @@ html,body{background:#fff;height:auto!important;min-height:0!important;margin:0!
 .chk input:checked{background:var(--brown);border-color:var(--brown)}
 .chk input:checked::after{right:20px;background:var(--gold2)}
 .hint.warn{background:rgba(155,59,43,.08);border-right-color:var(--no)}
+.datechip{position:relative;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;border:1.5px solid var(--cream2);border-radius:999px;background:var(--cream);cursor:pointer;transition:.2s;min-height:46px}
+.datechip:hover,.datechip:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,167,44,.2);background:#fff}
+.dic{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,var(--brown2),var(--brown));color:var(--gold2);flex:none}
+.dtx{display:flex;flex-direction:column;line-height:1.25}.dtx b{font-size:14px}.dtx small{font-size:11.5px;opacity:.7}
+.datechip input{position:absolute;inset:0;opacity:0;pointer-events:none;width:100%;border:0}
 .hint{font-size:13px;background:rgba(242,207,99,.18);border-right:3px solid var(--gold);padding:8px 12px;border-radius:10px;margin-bottom:12px}
 /* coin click: silver mode */
 .halo{cursor:pointer}
@@ -123,8 +128,12 @@ body.ag header h1{color:var(--gold2);text-shadow:0 0 6px rgba(242,207,99,.9),0 0
 header>*{position:relative;z-index:1}
 body.bg1 header{background:radial-gradient(ellipse at 50% 125%,rgba(122,74,34,.55) 0%,transparent 55%),linear-gradient(180deg,#0B0714,#1A1024 45%,#2A1A10 100%)}
 body.bg1 .moon{display:block}
-.moon{display:none;position:absolute;top:18px;left:12%;width:54px;height:54px;border-radius:50%;box-shadow:-12px 6px 0 0 #F2CF63;filter:drop-shadow(0 0 12px rgba(242,207,99,.7));z-index:2!important;cursor:pointer;transition:transform .3s}
-.moon:hover,.sun:hover{transform:scale(1.1)}
+.moon{display:none;position:absolute;top:14px;left:11%;width:64px;height:64px;z-index:2!important;pointer-events:none;animation:moonglow 3s ease-in-out infinite}
+.moon path{pointer-events:visiblePainted;cursor:pointer;fill:url(#mg);transition:transform .3s;transform-origin:center}
+.moon path:hover{transform:scale(1.08)}
+@keyframes moonglow{0%,100%{filter:drop-shadow(0 0 8px rgba(242,207,99,.6))}50%{filter:drop-shadow(0 0 22px rgba(255,220,120,1)) drop-shadow(0 0 40px rgba(242,207,99,.5))}}
+body.bg1 .sparks i{box-shadow:0 0 6px 1px rgba(255,255,255,.8)}
+.sun:hover{transform:scale(1.1)}
 .sun,.birds{display:none}
 body.bg1.day header{background:radial-gradient(circle at 12% 22%,rgba(255,236,170,.9),transparent 30%),linear-gradient(180deg,#5DB3E6 0%,#9FD4EE 55%,#F6E2B3 100%)}
 body.bg1.day .moon,body.bg1.day .sparks{display:none}
@@ -151,7 +160,7 @@ body.bg3 .rays{display:block}
 </head>
 <body>
 <header>
-<div class="rays"></div><div class="moon" id="moon" title="نهار / ليل"></div><div class="sun" id="sun" title="نهار / ليل"></div><div class="birds"><i></i><i></i><i></i><i></i></div><div class="sparks" id="sparks"></div>
+<div class="rays"></div><svg class="moon" viewBox="0 0 64 64" aria-label="نهار / ليل"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1B8"/><stop offset="1" stop-color="#E9B93A"/></linearGradient></defs><path id="moon" d="M40 6A27 27 0 1 0 58 44 22 22 0 1 1 40 6Z"><title>نهار / ليل</title></path></svg><div class="sun" id="sun" title="نهار / ليل"></div><div class="birds"><i></i><i></i><i></i><i></i></div><div class="sparks" id="sparks"></div>
 <div class="halo" id="halo" title="اضغط على العملة"><div class="scene"><div class="coin" id="coin"><div class="face f">زكاة</div><div class="face b">٢.٥٪</div></div></div></div>
 <h1>زَكَاتِي</h1>
 <p>احسب زكاة ذهبك وفضتك ونقدك بأسعار اليوم، مجانًا ومن غير تسجيل</p>
@@ -164,7 +173,7 @@ body.bg3 .rays{display:block}
 <div><label>سعر جرام الذهب عيار 24 (جنيه)</label><input type="number" step="any" id="pGold"></div>
 <div><label>سعر جرام الفضة 999 (جنيه)</label><input type="number" step="any" id="pSilver"></div>
 <div><label>سعر الدولار (جنيه)</label><input type="number" step="any" id="pUsd"></div>
-<div><label>تاريخ الحساب</label><input type="date" id="date"></div>
+<div><label>تاريخ الحساب</label><div class="datechip" id="dateChip" role="button" tabindex="0"><span class="dic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><span class="dtx"><b id="dcG"></b><small id="dcH"></small></span><input type="date" id="date" tabindex="-1"></div></div>
 </div>
 <div class="bar">
 <button class="btn g" id="fetchBtn">⟳ جلب أسعار اليوم</button>
@@ -323,6 +332,9 @@ document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forE
 $('halo').onclick=()=>document.body.classList.toggle('ag');
 document.body.classList.add('bg'+(new URLSearchParams(location.search).get('bg')||1));
 // day/night + print
+const showDate=()=>{const v=$('date').value;if(!v)return;const d=new Date(v+'T00:00:00Z');$('dcG').textContent=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});$('dcH').textContent=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(d)};
+$('dateChip').onclick=()=>{const i=$('date');try{i.showPicker()}catch(e){i.focus();i.click()}};$('dateChip').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();$('dateChip').click()}};
+$('date').addEventListener('change',()=>{showDate();calc()});showDate();
 $('moon').onclick=$('sun').onclick=()=>document.body.classList.toggle('day');
 const stamp=()=>$('ptime').textContent='تاريخ ووقت الحساب: '+new Date().toLocaleString('ar-EG',{dateStyle:'full',timeStyle:'short'});
 window.addEventListener('beforeprint',stamp);$('printBtn').onclick=()=>{stamp();print()};
