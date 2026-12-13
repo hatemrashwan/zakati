@@ -12,24 +12,28 @@
 :root{--cream:#F7F0E1;--cream2:#EFE4CC;--brown:#5B3A24;--brown2:#7A5236;--gold:#D4A72C;--gold2:#F2CF63;--ok:#2F7A4A;--no:#9B3B2B}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Tajawal,system-ui,sans-serif;background:var(--cream);color:var(--brown);line-height:1.6;min-height:100vh}
-header{background:linear-gradient(160deg,var(--brown),#3E2717);color:var(--cream);padding:28px 16px 70px;text-align:center;position:relative;overflow:hidden}
-header h1{font-size:clamp(28px,5vw,44px);font-weight:800;letter-spacing:.5px}
-header h1 span{color:var(--gold2)}
-header p{opacity:.85;margin-top:4px}
-.scene{perspective:900px;width:120px;height:120px;margin:0 auto 14px}
-.coin{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:spin 6s linear infinite}
-.coin.win{animation:jump 1.1s cubic-bezier(.3,1.6,.5,1),spin 6s linear 1.1s infinite}
-.face,.edge{position:absolute;inset:0;border-radius:50%}
-.face{display:grid;place-items:center;font-weight:800;font-size:30px;color:var(--brown);background:radial-gradient(circle at 35% 30%,#FFF1B8,var(--gold2) 35%,var(--gold) 70%,#9C7414);box-shadow:inset 0 0 0 6px rgba(91,58,36,.35),inset 0 0 18px rgba(0,0,0,.25)}
-.face.f{transform:translateZ(6px)}.face.b{transform:rotateY(180deg) translateZ(6px)}
-.edge{background:#A57D1C;transform:translateZ(0)}
-.e2{transform:translateZ(3px);background:#B8901F}.e3{transform:translateZ(-3px);background:#B8901F}
+html{font-size:clamp(14px,.35vw + 12px,16px)}
+header{background:linear-gradient(160deg,var(--brown),#3E2717);color:var(--cream);padding:clamp(14px,3vh,26px) 16px clamp(48px,7vh,64px);text-align:center;position:relative;overflow:hidden}
+header h1{font-size:clamp(38px,6vw,60px);font-weight:800;line-height:1.2;color:#fff;letter-spacing:.5px;text-shadow:0 0 6px rgba(255,255,255,.9),0 0 18px rgba(255,255,255,.55),0 0 36px rgba(242,207,99,.45);animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 8px #fff,0 0 24px rgba(255,255,255,.7),0 0 48px rgba(242,207,99,.6)}}
+header p{opacity:.85;margin-top:2px;font-size:clamp(14px,1.6vw,17px)}
+.halo{width:var(--c);height:var(--c);margin:0 auto 10px;--c:clamp(84px,11vh,110px);animation:halo 2.5s ease-in-out infinite}
+@keyframes halo{0%,100%{filter:drop-shadow(0 0 10px rgba(242,207,99,.55))}50%{filter:drop-shadow(0 0 26px rgba(255,215,90,.95))}}
+.scene{perspective:700px;width:100%;height:100%}
+.coin{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:spin 5s linear infinite}
+.coin.win{animation:jump 1.1s cubic-bezier(.3,1.6,.5,1),spin 5s linear 1.1s infinite}
+.face{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:calc(var(--c)*.25);color:#7A5410;text-shadow:0 1px 0 #FFF3C4,0 -1px 0 rgba(90,60,10,.5);background:radial-gradient(circle at 35% 28%,#FFF6CC,#F6D768 30%,#E0B437 62%,#B88A1A 100%);box-shadow:inset 0 0 0 calc(var(--c)*.05) #C99A24,inset 0 0 0 calc(var(--c)*.065) #F7DC7A,inset 0 0 0 calc(var(--c)*.09) #B8891C,inset 0 0 14px rgba(120,80,10,.45);backface-visibility:hidden;overflow:hidden}
+.face::before{content:"";position:absolute;inset:14%;border-radius:50%;border:2px dotted rgba(122,84,16,.55)}
+.face::after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);animation:shine 2.5s linear infinite}
+@keyframes shine{from{transform:translateX(-70%)}to{transform:translateX(70%)}}
+.face.f{transform:translateZ(5px)}.face.b{transform:rotateY(180deg) translateZ(5px)}
+.seg{position:absolute;left:50%;top:50%;height:10px;background:linear-gradient(90deg,#9C7414,#E9C35A,#9C7414);backface-visibility:visible}
 @keyframes spin{to{transform:rotateY(360deg)}}
-@keyframes jump{0%{transform:translateY(0) rotateY(0) scale(1)}50%{transform:translateY(-30px) rotateY(540deg) scale(1.2)}100%{transform:translateY(0) rotateY(720deg) scale(1)}}
+@keyframes jump{0%{transform:translateY(0) rotateY(0) scale(1)}50%{transform:translateY(-26px) rotateY(540deg) scale(1.2)}100%{transform:translateY(0) rotateY(720deg) scale(1)}}
 .sparks i{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold2);opacity:.5;animation:float linear infinite}
 @keyframes float{from{transform:translateY(120px);opacity:0}30%{opacity:.7}to{transform:translateY(-40px);opacity:0}}
-main{max-width:980px;margin:-46px auto 40px;padding:0 14px;position:relative}
-.card{background:#FFFBF2;border:1px solid var(--cream2);border-radius:20px;padding:20px;margin-bottom:18px;box-shadow:0 10px 30px -18px rgba(91,58,36,.5);opacity:0;transform:translateY(18px);transition:.6s}
+main{max-width:940px;margin:-40px auto 32px;padding:0 clamp(10px,2.5vw,16px);position:relative}
+.card{background:#FFFBF2;border:1px solid var(--cream2);border-radius:20px;padding:clamp(14px,2.2vw,20px);margin-bottom:clamp(12px,2vw,18px);box-shadow:0 10px 30px -18px rgba(91,58,36,.5);opacity:0;transform:translateY(18px);transition:.6s}
 .card.in{opacity:1;transform:none}
 .card h2{font-size:20px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .card h2 b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--brown);color:var(--gold2);font-size:16px}
@@ -65,13 +69,18 @@ input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 
 .line{display:flex;justify-content:space-between;font-size:15px;padding:3px 0}
 .meter{height:10px;border-radius:9px;background:rgba(255,255,255,.12);margin:10px 0 6px;overflow:hidden}
 .meter i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.meter.ag i{background:linear-gradient(90deg,#9EA3A8,#E6E9EC,#B8BDC2)}
+.ck{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold2);color:var(--brown);font-size:14px;font-weight:800;margin-left:6px;animation:pop .4s;box-shadow:0 0 10px rgba(242,207,99,.7)}
+.ck.ag{background:#E6E9EC;box-shadow:0 0 10px rgba(230,233,236,.6)}
+.st{display:inline-flex;align-items:center;font-size:14px;font-weight:700}
 .tag{display:inline-block;padding:3px 12px;border-radius:99px;font-size:13px;font-weight:700}
 .tag.y{background:var(--gold2);color:var(--brown)}.tag.n{background:rgba(255,255,255,.14);color:var(--cream)}
 .total{text-align:center;margin-top:18px;padding:18px;border-radius:16px;background:rgba(242,207,99,.1);border:1px solid rgba(242,207,99,.35)}
 .total .n{font-size:clamp(30px,6vw,46px);font-weight:800;color:var(--gold2)}
 .note{font-size:13px;opacity:.8;margin-top:12px}
 footer{text-align:center;padding:24px 14px 40px;font-size:13px;opacity:.75}
-@media(max-width:620px){.row{grid-template-columns:1fr 1fr}.row .val{grid-column:1}}
+@media(max-width:620px){.row{grid-template-columns:1fr 1fr}.row .val{grid-column:1}.grid{grid-template-columns:1fr 1fr}.bar{gap:8px}.btn{padding:9px 14px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
 @media print{header .scene,.sparks,.bar,.btn,footer{display:none!important}body{background:#fff}main{margin-top:0}.card{box-shadow:none;opacity:1;transform:none;break-inside:avoid}.res{background:#fff;color:#000;border:1px solid #999}.res *{color:#000!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -79,8 +88,8 @@ footer{text-align:center;padding:24px 14px 40px;font-size:13px;opacity:.75}
 <body>
 <header>
 <div class="sparks" id="sparks"></div>
-<div class="scene"><div class="coin" id="coin"><div class="edge e3"></div><div class="edge"></div><div class="edge e2"></div><div class="face f">زكاة</div><div class="face b">٢.٥٪</div></div></div>
-<h1>زكا<span>تي</span></h1>
+<div class="halo"><div class="scene"><div class="coin" id="coin"><div class="face f">زكاة</div><div class="face b">٢.٥٪</div></div></div></div>
+<h1>زكاتي</h1>
 <p>احسب زكاة ذهبك وفضتك ونقدك بأسعار اليوم، مجانًا ومن غير تسجيل</p>
 </header>
 <main>
@@ -152,7 +161,7 @@ footer{text-align:center;padding:24px 14px 40px;font-size:13px;opacity:.75}
 <div class="pool"><h3>وعاء الفضة والنقد والديون</h3>
 <div class="line"><span>إجمالي الوعاء</span><b id="rS">0</b></div>
 <div class="line"><span>نصاب الفضة</span><b id="rSN">0</b></div>
-<div class="meter"><i id="mS"></i></div>
+<div class="meter ag"><i id="mS"></i></div>
 <div class="line"><span id="tS"></span><b id="zS">0</b></div></div>
 </div>
 <div class="total"><div>إجمالي الزكاة الواجبة</div><div class="n" id="tot">0</div><div id="status" class="muted"></div></div>
@@ -204,8 +213,8 @@ function calc(){
  const gOk=gN>0&&gV>=gN,sOk=sN>0&&pool>=sN,zG=gOk?gV*rate:0,zS=sOk?pool*rate:0;
  $('rG').textContent=fmt(gV);$('rGN').textContent=fmt(gN);$('rS').textContent=fmt(pool);$('rSN').textContent=fmt(sN);
  $('mG').style.width=Math.min(100,gN?gV/gN*100:0)+'%';$('mS').style.width=Math.min(100,sN?Math.max(0,pool)/sN*100:0)+'%';
- $('tG').innerHTML=gN?`<span class="tag ${gOk?'y':'n'}">${gOk?'بلغ النصاب':'لم يبلغ النصاب'}</span>`:'';
- $('tS').innerHTML=sN?`<span class="tag ${sOk?'y':'n'}">${sOk?'بلغ النصاب':'لم يبلغ النصاب'}</span>`:'';
+ $('tG').innerHTML=gN?(gOk?'<span class="st"><span class="ck">✓</span>بلغ النصاب</span>':'<span class="st" style="opacity:.75">لم يبلغ النصاب</span>'):'';
+ $('tS').innerHTML=sN?(sOk?'<span class="st"><span class="ck ag">✓</span>بلغ النصاب</span>':'<span class="st" style="opacity:.75">لم يبلغ النصاب</span>'):'';
  $('zG').textContent=fmt(zG);$('zS').textContent=fmt(zS);
  count($('tot'),zG+zS);
  $('status').textContent=!(gN&&sN)?'أدخل الأسعار أولًا':gOk&&sOk?'بلغ الذهب والفضة/النقد النصاب':gOk?'الذهب فقط بلغ النصاب':sOk?'الفضة والنقد فقط بلغا النصاب':'لم يبلغ النصاب';
@@ -236,6 +245,8 @@ $('deduct').checked=o.deduct!==false;$('manual').checked=!!o.manual;$('src').tex
 Object.assign(S,o.S||{gold:[{...DEF.gold}],silver:[{...DEF.silver}],cash:[{...DEF.cash}],debt:[]});
 ['gold','silver','cash','debt'].forEach(render);
 if(!o.manual)fetchPrices();
+// coin edge: solid cylinder of thin segments
+(function(){const c=$('coin'),N=48,R=c.offsetWidth/2,w=2*Math.PI*R/N+.6;for(let i=0;i<N;i++){const s=document.createElement('i');s.className='seg';s.style.width=w+'px';s.style.margin=`-5px 0 0 ${-w/2}px`;s.style.transform=`rotateZ(${i*360/N}deg) translateY(${-(R-.5)}px) rotateX(90deg)`;c.prepend(s)}})();
 // sparks + reveal
 for(let i=0;i<18;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.animationDuration=4+Math.random()*5+'s';s.style.animationDelay=-Math.random()*8+'s';$('sparks').appendChild(s)}
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.08});
