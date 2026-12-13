@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>زكاتي | حاسبة زكاة الذهب والفضة والنقد مجانًا</title>
+<title>زَكَاتِي | حاسبة زكاة الذهب والفضة والنقد مجانًا</title>
 <meta name="description" content="حاسبة مجانية لزكاة الذهب والفضة والنقد والديون بأسعار اليوم، لكل المسلمين.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@ html{font-size:clamp(14px,.35vw + 12px,16px)}
 header{background:linear-gradient(160deg,var(--brown),#3E2717);color:var(--cream);padding:clamp(14px,3vh,26px) 16px clamp(48px,7vh,64px);text-align:center;position:relative;overflow:hidden}
 header h1{font-size:clamp(38px,6vw,60px);font-weight:800;line-height:1.2;color:#fff;letter-spacing:.5px;text-shadow:0 0 6px rgba(255,255,255,.9),0 0 18px rgba(255,255,255,.55),0 0 36px rgba(242,207,99,.45);animation:glow 3s ease-in-out infinite}
 @keyframes glow{50%{text-shadow:0 0 8px #fff,0 0 24px rgba(255,255,255,.7),0 0 48px rgba(242,207,99,.6)}}
-header p{opacity:.85;margin-top:2px;font-size:clamp(14px,1.6vw,17px)}
+header p{opacity:.85;margin-top:12px;font-size:clamp(14px,1.6vw,17px)}
 .halo{width:var(--c);height:var(--c);margin:0 auto 10px;--c:clamp(84px,11vh,110px);animation:halo 2.5s ease-in-out infinite}
 @keyframes halo{0%,100%{filter:drop-shadow(0 0 10px rgba(242,207,99,.55))}50%{filter:drop-shadow(0 0 26px rgba(255,215,90,.95))}}
 .scene{perspective:700px;width:100%;height:100%}
@@ -30,7 +30,7 @@ header p{opacity:.85;margin-top:2px;font-size:clamp(14px,1.6vw,17px)}
 .seg{position:absolute;left:50%;top:50%;height:10px;background:linear-gradient(90deg,#9C7414,#E9C35A,#9C7414);backface-visibility:visible}
 @keyframes spin{to{transform:rotateY(360deg)}}
 @keyframes jump{0%{transform:translateY(0) rotateY(0) scale(1)}50%{transform:translateY(-26px) rotateY(540deg) scale(1.2)}100%{transform:translateY(0) rotateY(720deg) scale(1)}}
-.sparks i{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold2);opacity:.5;animation:float linear infinite}
+.sparks{position:absolute;inset:0;z-index:0}.sparks i{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold2);opacity:.5;animation:float linear infinite}
 @keyframes float{from{transform:translateY(120px);opacity:0}30%{opacity:.7}to{transform:translateY(-40px);opacity:0}}
 main{max-width:940px;margin:-40px auto 32px;padding:0 clamp(10px,2.5vw,16px);position:relative}
 .card{background:#FFFBF2;border:1px solid var(--cream2);border-radius:20px;padding:clamp(14px,2.2vw,20px);margin-bottom:clamp(12px,2vw,18px);box-shadow:0 10px 30px -18px rgba(91,58,36,.5);opacity:0;transform:translateY(18px);transition:.6s}
@@ -81,21 +81,60 @@ input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 
 footer{text-align:center;padding:24px 14px 40px;font-size:13px;opacity:.75}
 @media(max-width:620px){.row{grid-template-columns:1fr 1fr}.row .val{grid-column:1}.grid{grid-template-columns:1fr 1fr}.bar{gap:8px}.btn{padding:9px 14px}}
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
-@media print{header .scene,.sparks,.bar,.btn,footer{display:none!important}body{background:#fff}main{margin-top:0}.card{box-shadow:none;opacity:1;transform:none;break-inside:avoid}.res{background:#fff;color:#000;border:1px solid #999}.res *{color:#000!important}}
+@media print{*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}header,footer,.card:not(.res),.res .bar{display:none!important}body{background:var(--cream)}main{margin:0 auto;padding:0}.res{opacity:1!important;transform:none!important;box-shadow:none;break-inside:avoid}.res .print-head{display:block!important}}
+.print-head{display:none;text-align:center;font-size:22px;font-weight:800;color:#fff;margin-bottom:10px}
+/* custom oval dropdown */
+.dd{position:relative}
+.dd select{display:none}
+.dd button{width:100%;font:inherit;text-align:right;padding:10px 16px 10px 38px;border:1.5px solid var(--cream2);border-radius:999px;background:var(--cream);color:var(--brown);cursor:pointer;transition:.2s;position:relative}
+.dd button::after{content:"";position:absolute;left:16px;top:50%;width:8px;height:8px;border:solid var(--brown2);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);transition:.25s}
+.dd.open button{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,167,44,.2);background:#fff}
+.dd.open button::after{transform:translateY(-30%) rotate(-135deg)}
+.dd ul{list-style:none;position:absolute;z-index:20;top:calc(100% + 6px);right:0;left:0;background:#FFFBF2;border:1px solid var(--cream2);border-radius:18px;padding:6px;box-shadow:0 14px 30px -12px rgba(91,58,36,.45);opacity:0;transform:translateY(-6px) scale(.98);pointer-events:none;transition:.2s}
+.dd.open ul{opacity:1;transform:none;pointer-events:auto}
+.dd li{padding:8px 14px;border-radius:999px;cursor:pointer;transition:.15s}
+.dd li:hover{background:var(--cream2)}
+.dd li.on{background:var(--brown);color:var(--gold2);font-weight:700}
+.chk input{appearance:none;-webkit-appearance:none;width:42px;height:24px;border-radius:999px;background:var(--cream2);border:1.5px solid #D9C9A6;position:relative;cursor:pointer;transition:.25s;flex:none}
+.chk input::after{content:"";position:absolute;top:2px;right:2px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.25s}
+.chk input:checked{background:var(--brown);border-color:var(--brown)}
+.chk input:checked::after{right:20px;background:var(--gold2)}
+.hint{font-size:13px;background:rgba(242,207,99,.18);border-right:3px solid var(--gold);padding:8px 12px;border-radius:10px;margin-bottom:12px}
+/* coin click: silver mode */
+.halo{cursor:pointer}
+body.ag .face{color:#4E5359;text-shadow:0 1px 0 #fff,0 -1px 0 rgba(60,60,60,.4);background:radial-gradient(circle at 35% 28%,#FFFFFF,#E4E7EA 30%,#BFC4C9 62%,#8D9298 100%);box-shadow:inset 0 0 0 calc(var(--c)*.05) #A3A8AE,inset 0 0 0 calc(var(--c)*.065) #F1F3F5,inset 0 0 0 calc(var(--c)*.09) #8D9298,inset 0 0 14px rgba(60,60,60,.35)}
+body.ag .face::before{border-color:rgba(78,83,89,.5)}
+body.ag .seg{background:linear-gradient(90deg,#7D8288,#E4E7EA,#7D8288)}
+body.ag .halo{animation-name:haloag}
+@keyframes haloag{0%,100%{filter:drop-shadow(0 0 10px rgba(230,233,236,.5))}50%{filter:drop-shadow(0 0 26px rgba(240,243,246,.95))}}
+body.ag header h1{color:var(--gold2);text-shadow:0 0 6px rgba(242,207,99,.9),0 0 20px rgba(242,207,99,.6),0 0 40px rgba(212,167,44,.5);animation:none}
+.face,.seg,header h1{transition:background .5s,color .5s,text-shadow .5s}
+/* background variants: ?bg=1,2,3 */
+header>*{position:relative;z-index:1}
+body.bg1 header{background:radial-gradient(ellipse at 50% 120%,#7A4A22 0%,transparent 60%),linear-gradient(180deg,#1E1430,#3E2717 75%)}
+body.bg1 .moon{display:block}
+.moon{display:none;position:absolute;top:18px;left:12%;width:54px;height:54px;border-radius:50%;box-shadow:-12px 6px 0 0 #F2CF63;filter:drop-shadow(0 0 12px rgba(242,207,99,.7));z-index:0}
+body.bg1 .sparks{position:absolute;inset:0;z-index:0}.sparks i{width:3px;height:3px;background:#fff;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.15}}
+body.bg2 header{background-color:#4A2F1C;background-image:radial-gradient(circle at 50% 35%,rgba(242,207,99,.28),transparent 55%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23D4A72C' stroke-opacity='.18' stroke-width='1.2'%3E%3Cpath d='M40 4l10 26 26 10-26 10-10 26-10-26L4 40l26-10z'/%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3C/g%3E%3C/svg%3E")}
+body.bg3 header{background:repeating-conic-gradient(from 0deg at 50% 32%,rgba(242,207,99,.13) 0 6deg,transparent 6deg 18deg),radial-gradient(circle at 50% 32%,#9C6B2E,#5B3A24 45%,#2E1D10)}
+body.bg3 .rays{display:block}
+.rays{display:none;position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,230,150,.08) 0 8deg,transparent 8deg 20deg);animation:rot 40s linear infinite;z-index:0}
+@keyframes rot{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-<div class="sparks" id="sparks"></div>
-<div class="halo"><div class="scene"><div class="coin" id="coin"><div class="face f">زكاة</div><div class="face b">٢.٥٪</div></div></div></div>
-<h1>زكاتي</h1>
+<div class="rays"></div><div class="moon"></div><div class="sparks" id="sparks"></div>
+<div class="halo" id="halo" title="اضغط على العملة"><div class="scene"><div class="coin" id="coin"><div class="face f">زكاة</div><div class="face b">٢.٥٪</div></div></div></div>
+<h1>زَكَاتِي</h1>
 <p>احسب زكاة ذهبك وفضتك ونقدك بأسعار اليوم، مجانًا ومن غير تسجيل</p>
 </header>
 <main>
 
 <section class="card">
-<h2><b>١</b>الأسعار والإعدادات</h2>
+<h2><b>١</b>الأَسْعَارُ وَالإِعْدَادَات</h2>
 <div class="grid">
 <div><label>سعر جرام الذهب عيار 24 (جنيه)</label><input type="number" step="any" id="pGold"></div>
 <div><label>سعر جرام الفضة 999 (جنيه)</label><input type="number" step="any" id="pSilver"></div>
@@ -117,28 +156,29 @@ footer{text-align:center;padding:24px 14px 40px;font-size:13px;opacity:.75}
 </section>
 
 <section class="card">
-<h2><b>٢</b>الذهب</h2>
+<h2><b>٢</b>الذَّهَب</h2>
+<p class="hint">لو عندك ذهب من أعيرة مختلفة، أضِف كل عيار في سطر لوحده.</p>
 <div id="gold"></div>
 <button class="btn o" data-add="gold">+ إضافة ذهب</button>
 <div class="sum"><span>المكافئ بعيار 24: <span id="gW">0</span> جم</span><span id="gV">0</span></div>
 </section>
 
 <section class="card">
-<h2><b>٣</b>الفضة</h2>
+<h2><b>٣</b>الفِضَّة</h2>
 <div id="silver"></div>
 <button class="btn o" data-add="silver">+ إضافة فضة</button>
 <div class="sum"><span>المكافئ فضة نقية: <span id="sW">0</span> جم</span><span id="sV">0</span></div>
 </section>
 
 <section class="card">
-<h2><b>٤</b>النقد السائل</h2>
+<h2><b>٤</b>النَّقْدُ السَّائِل</h2>
 <div id="cash"></div>
 <button class="btn o" data-add="cash">+ إضافة مبلغ</button>
 <div class="sum"><span>إجمالي النقد بالجنيه</span><span id="cV">0</span></div>
 </section>
 
 <section class="card">
-<h2><b>٥</b>الديون</h2>
+<h2><b>٥</b>الدُّيُون</h2>
 <p class="muted" style="margin-bottom:8px">ديون لك على الغير: «جيد» يعني مرجوّ السداد ويُضاف للوعاء، و«معدوم» يعني ميؤوس منه ولا يُحسب.</p>
 <div id="debt"></div>
 <button class="btn o" data-add="debt">+ إضافة دين</button>
@@ -151,20 +191,20 @@ footer{text-align:center;padding:24px 14px 40px;font-size:13px;opacity:.75}
 </section>
 
 <section class="card res" id="result">
-<h2><b>✓</b>النتيجة</h2>
+<div class="print-head">زَكَاتِي</div><h2><b>✓</b>النَّتِيجَة</h2>
 <div class="pools">
-<div class="pool"><h3>وعاء الذهب</h3>
+<div class="pool"><h3>وِعَاءُ الذَّهَب</h3>
 <div class="line"><span>قيمة الذهب</span><b id="rG">0</b></div>
-<div class="line"><span>نصاب الذهب</span><b id="rGN">0</b></div>
+<div class="line"><span>نِصَابُ الذَّهَب</span><b id="rGN">0</b></div>
 <div class="meter"><i id="mG"></i></div>
 <div class="line"><span id="tG"></span><b id="zG">0</b></div></div>
-<div class="pool"><h3>وعاء الفضة والنقد والديون</h3>
+<div class="pool"><h3>وِعَاءُ الفِضَّةِ وَالنَّقْدِ وَالدُّيُون</h3>
 <div class="line"><span>إجمالي الوعاء</span><b id="rS">0</b></div>
-<div class="line"><span>نصاب الفضة</span><b id="rSN">0</b></div>
+<div class="line"><span>نِصَابُ الفِضَّة</span><b id="rSN">0</b></div>
 <div class="meter ag"><i id="mS"></i></div>
 <div class="line"><span id="tS"></span><b id="zS">0</b></div></div>
 </div>
-<div class="total"><div>إجمالي الزكاة الواجبة</div><div class="n" id="tot">0</div><div id="status" class="muted"></div></div>
+<div class="total"><div>إِجْمَالِيُّ الزَّكَاةِ الوَاجِبَة</div><div class="n" id="tot">0</div><div id="status" class="muted"></div></div>
 <div class="bar" style="justify-content:center;margin-top:16px">
 <button class="btn g" onclick="print()">🖨 طباعة / حفظ PDF</button>
 <button class="btn o" style="color:var(--cream);border-color:var(--gold2)" id="reset">مسح البيانات</button>
@@ -172,7 +212,7 @@ footer{text-align:center;padding:24px 14px 40px;font-size:13px;opacity:.75}
 <p class="note">الذهب يُقارَن بنصاب الذهب وحده، والفضة والنقد والديون تُقارَن بنصاب الفضة، ولا يُضمّ أحد الوعاءين للآخر. تجب الزكاة إذا بلغ الوعاء نصابه وحال عليه الحول الهجري. حليّ الاستعمال الشخصي محل خلاف بين الفقهاء، فأدخلها فقط إن كنت ترى وجوب زكاتها. هذه أداة حسابية ولا تغني عن سؤال جهة الفتوى المعتمدة.</p>
 </section>
 </main>
-<footer>زكاتي · مجاني لكل المسلمين · بياناتك محفوظة على جهازك فقط</footer>
+<footer>زَكَاتِي · مجاني لكل المسلمين · بياناتك محفوظة على جهازك فقط</footer>
 
 <script>
 const $=id=>document.getElementById(id),OZ=31.1034768,KEY='zakati-v1';
@@ -189,7 +229,7 @@ function rowHTML(t,r,i){
 }
 function render(t){
  $(t).innerHTML=S[t].map((r,i)=>`<div class="row" data-t="${t}" data-i="${i}">${rowHTML(t,r,i)}<button class="btn x" data-del title="حذف">×</button></div>`).join('');
- calc();
+ enhance($(t));calc();
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('[data-add]');if(a){S[a.dataset.add].push({...DEF[a.dataset.add]});render(a.dataset.add)}
@@ -213,8 +253,8 @@ function calc(){
  const gOk=gN>0&&gV>=gN,sOk=sN>0&&pool>=sN,zG=gOk?gV*rate:0,zS=sOk?pool*rate:0;
  $('rG').textContent=fmt(gV);$('rGN').textContent=fmt(gN);$('rS').textContent=fmt(pool);$('rSN').textContent=fmt(sN);
  $('mG').style.width=Math.min(100,gN?gV/gN*100:0)+'%';$('mS').style.width=Math.min(100,sN?Math.max(0,pool)/sN*100:0)+'%';
- $('tG').innerHTML=gN?(gOk?'<span class="st"><span class="ck">✓</span>بلغ النصاب</span>':'<span class="st" style="opacity:.75">لم يبلغ النصاب</span>'):'';
- $('tS').innerHTML=sN?(sOk?'<span class="st"><span class="ck ag">✓</span>بلغ النصاب</span>':'<span class="st" style="opacity:.75">لم يبلغ النصاب</span>'):'';
+ $('tG').innerHTML=gN?(gOk?'<span class="st"><span class="ck">✓</span>بَلَغَ النِّصَاب</span>':'<span class="st" style="opacity:.75">لَمْ يَبْلُغِ النِّصَاب</span>'):'';
+ $('tS').innerHTML=sN?(sOk?'<span class="st"><span class="ck ag">✓</span>بَلَغَ النِّصَاب</span>':'<span class="st" style="opacity:.75">لَمْ يَبْلُغِ النِّصَاب</span>'):'';
  $('zG').textContent=fmt(zG);$('zS').textContent=fmt(zS);
  count($('tot'),zG+zS);
  $('status').textContent=!(gN&&sN)?'أدخل الأسعار أولًا':gOk&&sOk?'بلغ الذهب والفضة/النقد النصاب':gOk?'الذهب فقط بلغ النصاب':sOk?'الفضة والنقد فقط بلغا النصاب':'لم يبلغ النصاب';
@@ -247,6 +287,13 @@ Object.assign(S,o.S||{gold:[{...DEF.gold}],silver:[{...DEF.silver}],cash:[{...DE
 if(!o.manual)fetchPrices();
 // coin edge: solid cylinder of thin segments
 (function(){const c=$('coin'),N=48,R=c.offsetWidth/2,w=2*Math.PI*R/N+.6;for(let i=0;i<N;i++){const s=document.createElement('i');s.className='seg';s.style.width=w+'px';s.style.margin=`-5px 0 0 ${-w/2}px`;s.style.transform=`rotateZ(${i*360/N}deg) translateY(${-(R-.5)}px) rotateX(90deg)`;c.prepend(s)}})();
+function enhance(root){root.querySelectorAll('select').forEach(s=>{if(s.parentNode.classList.contains('dd'))return;const w=document.createElement('div');w.className='dd';s.before(w);w.append(s);const b=document.createElement('button');b.type='button';const u=document.createElement('ul');
+ const sync=()=>{b.textContent=s.options[s.selectedIndex].text;u.innerHTML=[...s.options].map(o=>`<li data-o="${o.value}" class="${o.selected?'on':''}">${o.text}</li>`).join('')};sync();w.append(b,u);
+ b.onclick=e=>{e.stopPropagation();const o=w.classList.contains('open');document.querySelectorAll('.dd.open').forEach(d=>d.classList.remove('open'));if(!o)w.classList.add('open')};
+ u.onclick=e=>{const li=e.target.closest('li');if(!li)return;s.value=li.dataset.o;sync();w.classList.remove('open');s.dispatchEvent(new Event('input',{bubbles:true}))}})}
+document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forEach(d=>d.classList.remove('open')));
+$('halo').onclick=()=>document.body.classList.toggle('ag');
+{const bg=new URLSearchParams(location.search).get('bg');if(bg)document.body.classList.add('bg'+bg)}
 // sparks + reveal
 for(let i=0;i<18;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.animationDuration=4+Math.random()*5+'s';s.style.animationDelay=-Math.random()*8+'s';$('sparks').appendChild(s)}
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.08});
