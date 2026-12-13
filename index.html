@@ -154,8 +154,9 @@ body.bg1.day .birds{display:block;position:absolute;inset:0;z-index:0!important;
 .birds i:nth-child(1){top:20%;animation-duration:18s}.birds i:nth-child(2){top:30%;animation-duration:23s;animation-delay:-8s;scale:.8}.birds i:nth-child(3){top:14%;animation-duration:27s;animation-delay:-15s;scale:.65}.birds i:nth-child(4){top:38%;animation-duration:21s;animation-delay:-4s;scale:.7}
 body.day header h1{text-shadow:0 0 6px rgba(255,255,255,.9),0 2px 10px rgba(62,39,23,.55),0 0 30px rgba(242,207,99,.5)}
 body.day header p{color:#3E2717;opacity:.9;font-weight:500}
-body.bg1 .sparks i{width:3px;height:3px;background:#fff;animation:twinkle 3s ease-in-out infinite}
-@keyframes twinkle{50%{opacity:.15}}
+body.bg1 .sparks i{width:3px;height:3px;background:#fff;opacity:1;animation-name:twinkle;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+body.bg1 .sparks i.big{width:4px;height:4px}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.5);box-shadow:0 0 8px 2px rgba(255,255,255,.95),0 0 14px 4px rgba(242,207,99,.4)}}
 body.bg2 header{background-color:#4A2F1C;background-image:radial-gradient(circle at 50% 35%,rgba(242,207,99,.28),transparent 55%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23D4A72C' stroke-opacity='.18' stroke-width='1.2'%3E%3Cpath d='M40 4l10 26 26 10-26 10-10 26-10-26L4 40l26-10z'/%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3C/g%3E%3C/svg%3E")}
 body.bg3 header{background:repeating-conic-gradient(from 0deg at 50% 32%,rgba(242,207,99,.13) 0 6deg,transparent 6deg 18deg),radial-gradient(circle at 50% 32%,#9C6B2E,#5B3A24 45%,#2E1D10)}
 body.bg3 .rays{display:block}
@@ -350,7 +351,7 @@ $('moon').onclick=$('sun').onclick=()=>document.body.classList.toggle('day');
 const stamp=()=>$('ptime').textContent='تاريخ ووقت الحساب: '+new Date().toLocaleString('ar-EG',{dateStyle:'full',timeStyle:'short'});
 window.addEventListener('beforeprint',stamp);$('printBtn').onclick=()=>{stamp();print()};
 // sparks + reveal
-for(let i=0;i<18;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*90+'%';s.style.animationDuration=4+Math.random()*5+'s';s.style.animationDelay=-Math.random()*8+'s';$('sparks').appendChild(s)}
+const NS=document.body.classList.contains('bg1')?40:18;for(let i=0;i<NS;i++){const s=document.createElement('i');if(i%5==0)s.className='big';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*90+'%';s.style.animationDuration=(NS>18?1.6+Math.random()*2.4:4+Math.random()*5)+'s';s.style.animationDelay=-Math.random()*4+'s';$('sparks').appendChild(s)}
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.08});
 document.querySelectorAll('.card').forEach(c=>io.observe(c));
 </script>
