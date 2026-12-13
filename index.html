@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>زكاتي | حاسبة زكاة الذهب والفضة والنقد مجانًا</title>
+<meta name="description" content="حاسبة مجانية لزكاة الذهب والفضة والنقد والديون بأسعار اليوم، لكل المسلمين.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23D4A72C' stroke='%235B3A24' stroke-width='6'/></svg>">
+<style>
+:root{--cream:#F7F0E1;--cream2:#EFE4CC;--brown:#5B3A24;--brown2:#7A5236;--gold:#D4A72C;--gold2:#F2CF63;--ok:#2F7A4A;--no:#9B3B2B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tajawal,system-ui,sans-serif;background:var(--cream);color:var(--brown);line-height:1.6;min-height:100vh}
+header{background:linear-gradient(160deg,var(--brown),#3E2717);color:var(--cream);padding:28px 16px 70px;text-align:center;position:relative;overflow:hidden}
+header h1{font-size:clamp(28px,5vw,44px);font-weight:800;letter-spacing:.5px}
+header h1 span{color:var(--gold2)}
+header p{opacity:.85;margin-top:4px}
+.scene{perspective:900px;width:120px;height:120px;margin:0 auto 14px}
+.coin{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:spin 6s linear infinite}
+.coin.win{animation:jump 1.1s cubic-bezier(.3,1.6,.5,1),spin 6s linear 1.1s infinite}
+.face,.edge{position:absolute;inset:0;border-radius:50%}
+.face{display:grid;place-items:center;font-weight:800;font-size:30px;color:var(--brown);background:radial-gradient(circle at 35% 30%,#FFF1B8,var(--gold2) 35%,var(--gold) 70%,#9C7414);box-shadow:inset 0 0 0 6px rgba(91,58,36,.35),inset 0 0 18px rgba(0,0,0,.25)}
+.face.f{transform:translateZ(6px)}.face.b{transform:rotateY(180deg) translateZ(6px)}
+.edge{background:#A57D1C;transform:translateZ(0)}
+.e2{transform:translateZ(3px);background:#B8901F}.e3{transform:translateZ(-3px);background:#B8901F}
+@keyframes spin{to{transform:rotateY(360deg)}}
+@keyframes jump{0%{transform:translateY(0) rotateY(0) scale(1)}50%{transform:translateY(-30px) rotateY(540deg) scale(1.2)}100%{transform:translateY(0) rotateY(720deg) scale(1)}}
+.sparks i{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold2);opacity:.5;animation:float linear infinite}
+@keyframes float{from{transform:translateY(120px);opacity:0}30%{opacity:.7}to{transform:translateY(-40px);opacity:0}}
+main{max-width:980px;margin:-46px auto 40px;padding:0 14px;position:relative}
+.card{background:#FFFBF2;border:1px solid var(--cream2);border-radius:20px;padding:20px;margin-bottom:18px;box-shadow:0 10px 30px -18px rgba(91,58,36,.5);opacity:0;transform:translateY(18px);transition:.6s}
+.card.in{opacity:1;transform:none}
+.card h2{font-size:20px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.card h2 b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--brown);color:var(--gold2);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{font-size:14px;font-weight:500;display:block;margin-bottom:4px;color:var(--brown2)}
+input,select{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--cream2);border-radius:12px;background:var(--cream);color:var(--brown);transition:.2s}
+input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,167,44,.2);background:#fff}
+.row{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:8px;align-items:end;margin-bottom:8px;animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.row .val{font-weight:700;padding:10px 4px;white-space:nowrap}
+.btn{font:inherit;font-weight:700;border:0;cursor:pointer;border-radius:12px;padding:10px 18px;transition:transform .15s,box-shadow .2s,background .2s;position:relative;overflow:hidden}
+.btn:active{transform:scale(.96)}
+.btn.p{background:linear-gradient(180deg,var(--brown2),var(--brown));color:var(--cream);box-shadow:0 4px 0 #3E2717,0 8px 18px -8px rgba(62,39,23,.7)}
+.btn.p:hover{box-shadow:0 2px 0 #3E2717,0 6px 14px -8px rgba(62,39,23,.7);transform:translateY(2px)}
+.btn.g{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--brown);box-shadow:0 4px 0 #9C7414}
+.btn.g:hover{transform:translateY(2px);box-shadow:0 2px 0 #9C7414}
+.btn.o{background:transparent;color:var(--brown);border:1.5px dashed var(--brown2)}
+.btn.o:hover{background:var(--cream2)}
+.btn.x{background:var(--cream2);color:var(--no);width:40px;height:44px;padding:0;font-size:20px}
+.btn.x:hover{background:#F1D6CE}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:.6s}
+.btn:hover::after{transform:translateX(120%)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.muted{font-size:13px;opacity:.75}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--brown)}
+.sum{display:flex;justify-content:space-between;border-top:1px dashed var(--cream2);margin-top:10px;padding-top:10px;font-weight:700}
+.res{background:linear-gradient(160deg,var(--brown),#3E2717);color:var(--cream);border:0}
+.res h2 b{background:var(--gold);color:var(--brown)}
+.pools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.pool{background:rgba(255,255,255,.06);border:1px solid rgba(242,207,99,.25);border-radius:16px;padding:16px}
+.pool h3{color:var(--gold2);font-size:17px;margin-bottom:8px}
+.line{display:flex;justify-content:space-between;font-size:15px;padding:3px 0}
+.meter{height:10px;border-radius:9px;background:rgba(255,255,255,.12);margin:10px 0 6px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.tag{display:inline-block;padding:3px 12px;border-radius:99px;font-size:13px;font-weight:700}
+.tag.y{background:var(--gold2);color:var(--brown)}.tag.n{background:rgba(255,255,255,.14);color:var(--cream)}
+.total{text-align:center;margin-top:18px;padding:18px;border-radius:16px;background:rgba(242,207,99,.1);border:1px solid rgba(242,207,99,.35)}
+.total .n{font-size:clamp(30px,6vw,46px);font-weight:800;color:var(--gold2)}
+.note{font-size:13px;opacity:.8;margin-top:12px}
+footer{text-align:center;padding:24px 14px 40px;font-size:13px;opacity:.75}
+@media(max-width:620px){.row{grid-template-columns:1fr 1fr}.row .val{grid-column:1}}
+@media print{header .scene,.sparks,.bar,.btn,footer{display:none!important}body{background:#fff}main{margin-top:0}.card{box-shadow:none;opacity:1;transform:none;break-inside:avoid}.res{background:#fff;color:#000;border:1px solid #999}.res *{color:#000!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="sparks" id="sparks"></div>
+<div class="scene"><div class="coin" id="coin"><div class="edge e3"></div><div class="edge"></div><div class="edge e2"></div><div class="face f">زكاة</div><div class="face b">٢.٥٪</div></div></div>
+<h1>زكا<span>تي</span></h1>
+<p>احسب زكاة ذهبك وفضتك ونقدك بأسعار اليوم، مجانًا ومن غير تسجيل</p>
+</header>
+<main>
+
+<section class="card">
+<h2><b>١</b>الأسعار والإعدادات</h2>
+<div class="grid">
+<div><label>سعر جرام الذهب عيار 24 (جنيه)</label><input type="number" step="any" id="pGold"></div>
+<div><label>سعر جرام الفضة 999 (جنيه)</label><input type="number" step="any" id="pSilver"></div>
+<div><label>سعر الدولار (جنيه)</label><input type="number" step="any" id="pUsd"></div>
+<div><label>تاريخ الحساب</label><input type="date" id="date"></div>
+</div>
+<div class="bar">
+<button class="btn g" id="fetchBtn">⟳ جلب أسعار اليوم</button>
+<label class="chk"><input type="checkbox" id="manual">تثبيت أسعاري اليدوية</label>
+<span class="muted" id="src"></span>
+</div>
+<p class="muted" style="margin-top:8px">الأسعار التلقائية هي السعر العالمي (gold-api.com و open.er-api.com). سعر الصاغة في مصر غالبًا أعلى، فعدّله لو حابب.</p>
+<details style="margin-top:10px"><summary class="muted" style="cursor:pointer">إعدادات متقدمة (النصاب والنسبة)</summary>
+<div class="grid" style="margin-top:10px">
+<div><label>نصاب الذهب (جم عيار 24)</label><input type="number" step="any" id="nGold" value="85"></div>
+<div><label>نصاب الفضة (جم نقية)</label><input type="number" step="any" id="nSilver" value="595"></div>
+<div><label>نسبة الزكاة %</label><input type="number" step="any" id="rate" value="2.5"></div>
+</div></details>
+</section>
+
+<section class="card">
+<h2><b>٢</b>الذهب</h2>
+<div id="gold"></div>
+<button class="btn o" data-add="gold">+ إضافة ذهب</button>
+<div class="sum"><span>المكافئ بعيار 24: <span id="gW">0</span> جم</span><span id="gV">0</span></div>
+</section>
+
+<section class="card">
+<h2><b>٣</b>الفضة</h2>
+<div id="silver"></div>
+<button class="btn o" data-add="silver">+ إضافة فضة</button>
+<div class="sum"><span>المكافئ فضة نقية: <span id="sW">0</span> جم</span><span id="sV">0</span></div>
+</section>
+
+<section class="card">
+<h2><b>٤</b>النقد السائل</h2>
+<div id="cash"></div>
+<button class="btn o" data-add="cash">+ إضافة مبلغ</button>
+<div class="sum"><span>إجمالي النقد بالجنيه</span><span id="cV">0</span></div>
+</section>
+
+<section class="card">
+<h2><b>٥</b>الديون</h2>
+<p class="muted" style="margin-bottom:8px">ديون لك على الغير: «جيد» يعني مرجوّ السداد ويُضاف للوعاء، و«معدوم» يعني ميؤوس منه ولا يُحسب.</p>
+<div id="debt"></div>
+<button class="btn o" data-add="debt">+ إضافة دين</button>
+<div class="sum"><span>صافي الديون الجيدة</span><span id="dV">0</span></div>
+<div class="grid" style="margin-top:14px">
+<div><label>ديون حالّة السداد عليك (جنيه)</label><input type="number" step="any" id="owe" value="0"></div>
+<div style="align-self:end"><label class="chk"><input type="checkbox" id="deduct" checked>اخصمها من الوعاء</label></div>
+</div>
+<p class="muted" style="margin-top:6px">يرى كثير من الفقهاء خصم الدين الحالّ من الوعاء، وبعضهم لا يرى ذلك.</p>
+</section>
+
+<section class="card res" id="result">
+<h2><b>✓</b>النتيجة</h2>
+<div class="pools">
+<div class="pool"><h3>وعاء الذهب</h3>
+<div class="line"><span>قيمة الذهب</span><b id="rG">0</b></div>
+<div class="line"><span>نصاب الذهب</span><b id="rGN">0</b></div>
+<div class="meter"><i id="mG"></i></div>
+<div class="line"><span id="tG"></span><b id="zG">0</b></div></div>
+<div class="pool"><h3>وعاء الفضة والنقد والديون</h3>
+<div class="line"><span>إجمالي الوعاء</span><b id="rS">0</b></div>
+<div class="line"><span>نصاب الفضة</span><b id="rSN">0</b></div>
+<div class="meter"><i id="mS"></i></div>
+<div class="line"><span id="tS"></span><b id="zS">0</b></div></div>
+</div>
+<div class="total"><div>إجمالي الزكاة الواجبة</div><div class="n" id="tot">0</div><div id="status" class="muted"></div></div>
+<div class="bar" style="justify-content:center;margin-top:16px">
+<button class="btn g" onclick="print()">🖨 طباعة / حفظ PDF</button>
+<button class="btn o" style="color:var(--cream);border-color:var(--gold2)" id="reset">مسح البيانات</button>
+</div>
+<p class="note">الذهب يُقارَن بنصاب الذهب وحده، والفضة والنقد والديون تُقارَن بنصاب الفضة، ولا يُضمّ أحد الوعاءين للآخر. تجب الزكاة إذا بلغ الوعاء نصابه وحال عليه الحول الهجري. حليّ الاستعمال الشخصي محل خلاف بين الفقهاء، فأدخلها فقط إن كنت ترى وجوب زكاتها. هذه أداة حسابية ولا تغني عن سؤال جهة الفتوى المعتمدة.</p>
+</section>
+</main>
+<footer>زكاتي · مجاني لكل المسلمين · بياناتك محفوظة على جهازك فقط</footer>
+
+<script>
+const $=id=>document.getElementById(id),OZ=31.1034768,KEY='zakati-v1';
+const fmt=n=>(Math.round(n*100)/100).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج.م';
+const num=v=>parseFloat(v)||0;
+const S={gold:[],silver:[],cash:[],debt:[]};
+const DEF={gold:{k:21,w:''},silver:{k:925,w:''},cash:{n:'',a:'',c:'EGP'},debt:{n:'',a:'',s:'good'}};
+const opt=(arr,v)=>arr.map(([x,t])=>`<option value="${x}"${x==v?' selected':''}>${t}</option>`).join('');
+function rowHTML(t,r,i){
+ if(t=='gold')return `<div><label>العيار</label><select data-f="k">${opt([[24,'عيار 24'],[22,'عيار 22'],[21,'عيار 21'],[18,'عيار 18'],[14,'عيار 14'],[12,'عيار 12']],r.k)}</select></div><div><label>الوزن (جم)</label><input type="number" step="any" data-f="w" value="${r.w}"></div><div class="val" data-v></div>`;
+ if(t=='silver')return `<div><label>النقاء</label><select data-f="k">${opt([[999,'فضة 999'],[925,'فضة 925'],[900,'فضة 900'],[800,'فضة 800']],r.k)}</select></div><div><label>الوزن (جم)</label><input type="number" step="any" data-f="w" value="${r.w}"></div><div class="val" data-v></div>`;
+ if(t=='cash')return `<div><label>البيان</label><input data-f="n" placeholder="نقد في اليد، حساب بنكي..." value="${r.n}"></div><div><label>المبلغ</label><input type="number" step="any" data-f="a" value="${r.a}"></div><div><label>العملة</label><select data-f="c">${opt([['EGP','جنيه'],['USD','دولار']],r.c)}</select></div>`;
+ return `<div><label>اسم المدين</label><input data-f="n" value="${r.n}"></div><div><label>المبلغ (جنيه)</label><input type="number" step="any" data-f="a" value="${r.a}"></div><div><label>الحالة</label><select data-f="s">${opt([['good','جيد'],['bad','معدوم']],r.s)}</select></div>`;
+}
+function render(t){
+ $(t).innerHTML=S[t].map((r,i)=>`<div class="row" data-t="${t}" data-i="${i}">${rowHTML(t,r,i)}<button class="btn x" data-del title="حذف">×</button></div>`).join('');
+ calc();
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-add]');if(a){S[a.dataset.add].push({...DEF[a.dataset.add]});render(a.dataset.add)}
+ const d=e.target.closest('[data-del]');if(d){const r=d.closest('.row');S[r.dataset.t].splice(r.dataset.i,1);render(r.dataset.t)}
+});
+document.addEventListener('input',e=>{
+ const r=e.target.closest('.row');
+ if(r&&e.target.dataset.f)S[r.dataset.t][r.dataset.i][e.target.dataset.f]=e.target.value;
+ if(['pGold','pSilver','pUsd'].includes(e.target.id))$('manual').checked=true;
+ calc();
+});
+function calc(){
+ const pg=num($('pGold').value),ps=num($('pSilver').value),pu=num($('pUsd').value),rate=num($('rate').value)/100;
+ let gw=0;document.querySelectorAll('#gold .row').forEach((el,i)=>{const r=S.gold[i],w=num(r.w)*r.k/24;gw+=w;el.querySelector('[data-v]').textContent=fmt(w*pg)});
+ let sw=0;document.querySelectorAll('#silver .row').forEach((el,i)=>{const r=S.silver[i],w=num(r.w)*r.k/999;sw+=w;el.querySelector('[data-v]').textContent=fmt(w*ps)});
+ const cash=S.cash.reduce((s,r)=>s+num(r.a)*(r.c=='USD'?pu:1),0);
+ const debt=S.debt.reduce((s,r)=>s+(r.s=='bad'?0:num(r.a)),0);
+ const owe=$('deduct').checked?num($('owe').value):0;
+ const gV=gw*pg,sV=sw*ps,gN=num($('nGold').value)*pg,sN=num($('nSilver').value)*ps,pool=sV+cash+debt-owe;
+ $('gW').textContent=gw.toFixed(2);$('gV').textContent=fmt(gV);$('sW').textContent=sw.toFixed(2);$('sV').textContent=fmt(sV);$('cV').textContent=fmt(cash);$('dV').textContent=fmt(debt);
+ const gOk=gN>0&&gV>=gN,sOk=sN>0&&pool>=sN,zG=gOk?gV*rate:0,zS=sOk?pool*rate:0;
+ $('rG').textContent=fmt(gV);$('rGN').textContent=fmt(gN);$('rS').textContent=fmt(pool);$('rSN').textContent=fmt(sN);
+ $('mG').style.width=Math.min(100,gN?gV/gN*100:0)+'%';$('mS').style.width=Math.min(100,sN?Math.max(0,pool)/sN*100:0)+'%';
+ $('tG').innerHTML=gN?`<span class="tag ${gOk?'y':'n'}">${gOk?'بلغ النصاب':'لم يبلغ النصاب'}</span>`:'';
+ $('tS').innerHTML=sN?`<span class="tag ${sOk?'y':'n'}">${sOk?'بلغ النصاب':'لم يبلغ النصاب'}</span>`:'';
+ $('zG').textContent=fmt(zG);$('zS').textContent=fmt(zS);
+ count($('tot'),zG+zS);
+ $('status').textContent=!(gN&&sN)?'أدخل الأسعار أولًا':gOk&&sOk?'بلغ الذهب والفضة/النقد النصاب':gOk?'الذهب فقط بلغ النصاب':sOk?'الفضة والنقد فقط بلغا النصاب':'لم يبلغ النصاب';
+ const win=gOk||sOk,c=$('coin');if(win&&!calc.w){c.classList.remove('win');void c.offsetWidth;c.classList.add('win')}calc.w=win;
+ save();
+}
+function count(el,to){const from=count.v||0;count.v=to;const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e);if(p<1)requestAnimationFrame(f)})(t0)}
+const FIELDS=['pGold','pSilver','pUsd','date','nGold','nSilver','rate','owe'];
+function save(){const o={S,manual:$('manual').checked,deduct:$('deduct').checked,src:$('src').textContent};FIELDS.forEach(f=>o[f]=$(f).value);try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+async function fetchPrices(){
+ const b=$('fetchBtn');b.disabled=true;b.textContent='⟳ جاري الجلب...';
+ try{
+  const [g,s,fx]=await Promise.all(['https://api.gold-api.com/price/XAU','https://api.gold-api.com/price/XAG','https://open.er-api.com/v6/latest/USD'].map(u=>fetch(u).then(r=>r.json())));
+  const egp=fx.rates.EGP;
+  $('pUsd').value=egp.toFixed(2);$('pGold').value=(g.price/OZ*egp).toFixed(2);$('pSilver').value=(s.price/OZ*egp).toFixed(2);
+  $('manual').checked=false;$('src').textContent='آخر تحديث: '+new Date().toLocaleString('ar-EG');
+ }catch(e){$('src').textContent='تعذّر جلب الأسعار، أدخلها يدويًا'}
+ b.disabled=false;b.textContent='⟳ جلب أسعار اليوم';calc();
+}
+$('fetchBtn').onclick=fetchPrices;
+$('deduct').onchange=$('manual').onchange=calc;
+$('reset').onclick=()=>{if(confirm('مسح كل البيانات؟')){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
+// init
+let o={};try{o=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+FIELDS.forEach(f=>{if(o[f]!=null)$(f).value=o[f]});
+if(!$('date').value)$('date').valueAsDate=new Date();
+$('deduct').checked=o.deduct!==false;$('manual').checked=!!o.manual;$('src').textContent=o.src||'';
+Object.assign(S,o.S||{gold:[{...DEF.gold}],silver:[{...DEF.silver}],cash:[{...DEF.cash}],debt:[]});
+['gold','silver','cash','debt'].forEach(render);
+if(!o.manual)fetchPrices();
+// sparks + reveal
+for(let i=0;i<18;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.animationDuration=4+Math.random()*5+'s';s.style.animationDelay=-Math.random()*8+'s';$('sparks').appendChild(s)}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.08});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+</script>
+</body>
+</html>
