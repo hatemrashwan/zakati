@@ -41,7 +41,17 @@ main{max-width:940px;margin:-40px auto 32px;padding:0 clamp(10px,2.5vw,16px);pos
 label{font-size:14px;font-weight:500;display:block;margin-bottom:4px;color:var(--brown2)}
 input,select{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--cream2);border-radius:12px;background:var(--cream);color:var(--brown);transition:.2s}
 input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,167,44,.2);background:#fff}
-.row{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:8px;align-items:end;margin-bottom:8px;animation:pop .35s}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed var(--cream2);animation:pop .35s}
+.row>div{flex:1 1 130px}.row>.dwc{flex:2 1 250px}.row>.val{flex:0 0 auto}.row>.btn.x{flex:none}
+.dw{display:flex;flex-direction:column;gap:6px}
+.seg2{display:inline-flex;align-self:flex-start;background:var(--cream2);border-radius:999px;padding:3px}
+.seg2 button{font:inherit;font-size:12px;font-weight:700;border:0;background:transparent;padding:3px 14px;border-radius:999px;cursor:pointer;color:var(--brown2);transition:.2s}
+.seg2 button.on{background:var(--brown);color:var(--gold2);box-shadow:0 2px 6px rgba(62,39,23,.3)}
+.dw input[type=date]{border-radius:999px;padding:9px 16px;color-scheme:light;cursor:pointer}
+.dw input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.7;filter:sepia(1) saturate(3) hue-rotate(-10deg)}
+.hp{display:grid;grid-template-columns:.8fr 1.5fr 1fr;gap:6px}.hp .dd button{padding:9px 12px 9px 30px}.hp .dd button::after{left:12px}
+.hb{font-size:12px;font-weight:700;margin-top:4px;min-height:1em}.hb.ok{color:var(--ok)}.hb.wait{color:#B07A12}
+.due{font-size:13px;color:var(--gold2);margin-top:8px;line-height:1.5}.xl{opacity:.8;font-size:14px}
 @keyframes pop{from{opacity:0;transform:scale(.96)}}
 .row .val{font-weight:700;padding:10px 4px;white-space:nowrap}
 .btn{font:inherit;font-weight:700;border:0;cursor:pointer;border-radius:12px;padding:10px 18px;transition:transform .15s,box-shadow .2s,background .2s;position:relative;overflow:hidden}
@@ -79,7 +89,7 @@ input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 
 .total .n{font-size:clamp(30px,6vw,46px);font-weight:800;color:var(--gold2)}
 .note{font-size:13px;opacity:.8;margin-top:12px}
 footer{text-align:center;padding:24px 14px 40px;font-size:13px;opacity:.75}
-@media(max-width:620px){.row{grid-template-columns:1fr 1fr}.row .val{grid-column:1}.grid{grid-template-columns:1fr 1fr}.bar{gap:8px}.btn{padding:9px 14px}}
+@media(max-width:620px){.grid{grid-template-columns:1fr 1fr}.grid>.dwc{grid-column:1/-1}.bar{gap:8px}.btn{padding:9px 14px}}
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
 .print-cover,.ptime{display:none}
 @page{size:A4;margin:10mm}
@@ -163,7 +173,7 @@ body.bg3 .rays{display:block}
 <div><label>سعر جرام الذهب عيار 24 (جنيه)</label><input type="number" step="any" id="pGold"></div>
 <div><label>سعر جرام الفضة 999 (جنيه)</label><input type="number" step="any" id="pSilver"></div>
 <div><label>سعر الدولار (جنيه)</label><input type="number" step="any" id="pUsd"></div>
-<div><label>تاريخ الحساب</label><input type="date" id="date"></div>
+<div class="dwc"><label>تاريخ الحساب (النهارده)</label><div id="topdate"></div></div>
 </div>
 <div class="bar">
 <button class="btn g" id="fetchBtn">⟳ جلب أسعار اليوم</button>
@@ -171,6 +181,7 @@ body.bg3 .rays{display:block}
 <span class="muted" id="src"></span>
 </div>
 <p class="muted" style="margin-top:8px">الأسعار التلقائية هي السعر العالمي (gold-api.com و open.er-api.com). سعر الصاغة في مصر غالبًا أعلى، فعدّله لو حابب.</p>
+<p class="hint" style="margin-top:12px">⏳ <b>شرط الحول:</b> الزكاة تجب على المال اللي عدّى عليه سنة هجرية كاملة من تاريخ امتلاكه لحد تاريخ الحساب. حدّد تاريخ امتلاك كل بند (هجري أو ميلادي)، ولو سبته فاضي هيتحسب إن الحول اكتمل.</p>
 <details style="margin-top:10px"><summary class="muted" style="cursor:pointer">إعدادات متقدمة (النصاب والنسبة)</summary>
 <div class="grid" style="margin-top:10px">
 <div><label>نصاب الذهب (جم عيار 24)</label><input type="number" step="any" id="nGold" value="85"></div>
@@ -189,6 +200,7 @@ body.bg3 .rays{display:block}
 
 <section class="card">
 <h2><b>٣</b>الفِضَّة</h2>
+<p class="hint">الفضة المستعملة (المشغولات والإكسسوارات) غالبًا بتكون عيار 925.</p>
 <div id="silver"></div>
 <button class="btn o" data-add="silver">+ إضافة فضة</button>
 <div class="sum"><span>المكافئ فضة نقية: <span id="sW">0</span> جم</span><span id="sV">0</span></div>
@@ -221,13 +233,15 @@ body.bg3 .rays{display:block}
 <div class="pool"><h3>وِعَاء الذهَب</h3>
 <div class="line"><span>قيمة الذهب</span><b id="rG">0</b></div>
 <div class="line"><span>نِصَاب الذهَب</span><b id="rGN">0</b></div>
+<div class="line xl" id="xGl"><span>مستبعد لعدم اكتمال الحول</span><b id="xG"></b></div>
 <div class="meter"><i id="mG"></i></div>
-<div class="line"><span id="tG"></span><b id="zG">0</b></div></div>
+<div class="line"><span id="tG"></span><b id="zG">0</b></div><div class="due" id="dG"></div></div>
 <div class="pool"><h3>وِعَاء الفِضَّة والنقد والدُّيُون</h3>
 <div class="line"><span>إجمالي الوعاء</span><b id="rS">0</b></div>
 <div class="line"><span>نِصَاب الفِضَّة</span><b id="rSN">0</b></div>
+<div class="line xl" id="xSl"><span>مستبعد لعدم اكتمال الحول</span><b id="xS"></b></div>
 <div class="meter ag"><i id="mS"></i></div>
-<div class="line"><span id="tS"></span><b id="zS">0</b></div></div>
+<div class="line"><span id="tS"></span><b id="zS">0</b></div><div class="due" id="dS"></div></div>
 </div>
 <div class="total"><div>إجمالي الزَّكَاة الوَاجِبَة</div><div class="n" id="tot">0</div><div id="status" class="muted"></div></div>
 <div class="bar" style="justify-content:center;margin-top:16px">
@@ -245,11 +259,34 @@ const fmt=n=>(Math.round(n*100)/100).toLocaleString('ar-EG',{maximumFractionDigi
 const num=v=>parseFloat(v)||0;
 const S={gold:[],silver:[],cash:[],debt:[]};
 const DEF={gold:{k:21,w:''},silver:{k:925,w:''},cash:{n:'',a:'',c:'EGP'},debt:{n:'',a:'',s:'good'}};
+// ---- Hijri helpers (Umm al-Qura) ----
+const HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{year:'numeric',month:'numeric',day:'numeric',timeZone:'UTC'});
+const isoD=s=>new Date(s+'T00:00:00Z'),toISO=d=>d.toISOString().slice(0,10);
+const today=()=>{const n=new Date();return toISO(new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())))};
+const toH=d=>{const p={};HF.formatToParts(d).forEach(x=>p[x.type]=parseInt(x.value));return{y:p.year,m:p.month,d:p.day}};
+function fromH(y,m,d){const est=Date.UTC(1999,3,17)+((y-1420)*354.367+(m-1)*29.5306+(d-1))*864e5;for(let i=0;i<=25;i++)for(const s of[i,-i]){const x=new Date(est+s*864e5),h=toH(x);if(h.y==y&&h.m==m&&h.d==d)return x}return d>1?fromH(y,m,d-1):new Date(est)}
+const hAdd=(iso,n)=>{const h=toH(isoD(iso));return toISO(fromH(h.y+n,h.m,h.d))};
+const fH=s=>new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(isoD(s));
+const fG=s=>isoD(s).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const both=s=>`${fH(s)} (${fG(s)})`;
+const HM=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+function dateHTML(k,c,v){
+ let body;
+ if(c=='h'){const h=v?toH(isoD(v)):{},cy=toH(new Date()).y;
+  const o=(a,sel,ph)=>`<option value="">${ph}</option>`+a.map(([x,t])=>`<option value="${x}"${x==sel?' selected':''}>${t}</option>`).join('');
+  body=`<div class="hp"><select data-p="d">${o([...Array(30)].map((_,i)=>[i+1,i+1]),h.d,'اليوم')}</select><select data-p="m">${o(HM.map((n,i)=>[i+1,n]),h.m,'الشهر')}</select><select data-p="y">${o([...Array(21)].map((_,i)=>[cy-i,cy-i+' هـ']),h.y,'السنة')}</select></div>`}
+ else body=`<input type="date" value="${v||''}" max="${today()}">`;
+ return `<div class="dw" data-k="${k}"><div class="seg2"><button type="button" data-c="g" class="${c=='h'?'':'on'}">ميلادي</button><button type="button" data-c="h" class="${c=='h'?'on':''}">هجري</button></div>${body}</div>`}
+const dwObj=k=>{if(k=='top')return S.top;const[t,i]=k.split(':');return S[t][i]};
+function dwInput(w){const o=dwObj(w.dataset.k),di=w.querySelector('input[type=date]');
+ if(di)o.dv=di.value;else{const g=p=>+w.querySelector(`[data-p=${p}]`).value;if(g('d')&&g('m')&&g('y'))o.dv=toISO(fromH(g('y'),g('m'),g('d')))}calc()}
+function renderTop(){$('topdate').innerHTML=dateHTML('top',S.top.dc,S.top.dv);enhance($('topdate'))}
+const dwc=(t,r,i)=>`<div class="dwc"><label>تاريخ الامتلاك</label>${dateHTML(t+':'+i,r.dc,r.dv)}<div class="hb" data-hb></div></div>`;
 const opt=(arr,v)=>arr.map(([x,t])=>`<option value="${x}"${x==v?' selected':''}>${t}</option>`).join('');
 function rowHTML(t,r,i){
- if(t=='gold')return `<div><label>العيار</label><select data-f="k">${opt([[24,'عيار 24'],[22,'عيار 22'],[21,'عيار 21'],[18,'عيار 18'],[14,'عيار 14'],[12,'عيار 12']],r.k)}</select></div><div><label>الوزن (جم)</label><input type="number" step="any" data-f="w" value="${r.w}"></div><div class="val" data-v></div>`;
- if(t=='silver')return `<div><label>النقاء</label><select data-f="k">${opt([[999,'فضة 999'],[925,'فضة 925'],[900,'فضة 900'],[800,'فضة 800']],r.k)}</select></div><div><label>الوزن (جم)</label><input type="number" step="any" data-f="w" value="${r.w}"></div><div class="val" data-v></div>`;
- if(t=='cash')return `<div><label>البيان</label><input data-f="n" placeholder="نقد في اليد، حساب بنكي..." value="${r.n}"></div><div><label>المبلغ</label><input type="number" step="any" data-f="a" value="${r.a}"></div><div><label>العملة</label><select data-f="c">${opt([['EGP','جنيه'],['USD','دولار']],r.c)}</select></div>`;
+ if(t=='gold')return `<div><label>العيار</label><select data-f="k">${opt([[24,'عيار 24'],[22,'عيار 22'],[21,'عيار 21'],[18,'عيار 18'],[14,'عيار 14'],[12,'عيار 12']],r.k)}</select></div><div><label>الوزن (جم)</label><input type="number" step="any" data-f="w" value="${r.w}"></div>${dwc(t,r,i)}<div class="val" data-v></div>`;
+ if(t=='silver')return `<div><label>النقاء</label><select data-f="k">${opt([[999,'فضة 999'],[925,'فضة 925'],[900,'فضة 900'],[800,'فضة 800']],r.k)}</select></div><div><label>الوزن (جم)</label><input type="number" step="any" data-f="w" value="${r.w}"></div>${dwc(t,r,i)}<div class="val" data-v></div>`;
+ if(t=='cash')return `<div><label>البيان</label><input data-f="n" placeholder="نقد في اليد، حساب بنكي..." value="${r.n}"></div><div><label>المبلغ</label><input type="number" step="any" data-f="a" value="${r.a}"></div><div><label>العملة</label><select data-f="c">${opt([['EGP','جنيه'],['USD','دولار']],r.c)}</select></div>${dwc(t,r,i)}`;
  return `<div><label>اسم المدين</label><input data-f="n" value="${r.n}"></div><div><label>المبلغ (جنيه)</label><input type="number" step="any" data-f="a" value="${r.a}"></div><div><label>الحالة</label><select data-f="s">${opt([['good','جيد'],['bad','معدوم']],r.s)}</select></div>`;
 }
 function render(t){
@@ -257,10 +294,13 @@ function render(t){
  enhance($(t));calc();
 }
 document.addEventListener('click',e=>{
+ const sb=e.target.closest('.seg2 button');if(sb){const w=sb.closest('.dw'),o=dwObj(w.dataset.k);if(o.dc!=sb.dataset.c){o.dc=sb.dataset.c;const tmp=document.createElement('div');tmp.innerHTML=dateHTML(w.dataset.k,o.dc,o.dv);const nw=tmp.firstChild;w.replaceWith(nw);enhance(nw);calc()}return}
  const a=e.target.closest('[data-add]');if(a){S[a.dataset.add].push({...DEF[a.dataset.add]});render(a.dataset.add)}
  const d=e.target.closest('[data-del]');if(d){const r=d.closest('.row');S[r.dataset.t].splice(r.dataset.i,1);render(r.dataset.t)}
 });
+document.addEventListener('change',e=>{const dw=e.target.closest('.dw');if(dw&&e.target.type=='date')dwInput(dw)});
 document.addEventListener('input',e=>{
+ const dw=e.target.closest('.dw');if(dw){dwInput(dw);return}
  const r=e.target.closest('.row');
  if(r&&e.target.dataset.f)S[r.dataset.t][r.dataset.i][e.target.dataset.f]=e.target.value;
  if(['pGold','pSilver','pUsd'].includes(e.target.id))$('manual').checked=true;
@@ -268,13 +308,21 @@ document.addEventListener('input',e=>{
 });
 function calc(){
  const pg=num($('pGold').value),ps=num($('pSilver').value),pu=num($('pUsd').value),rate=num($('rate').value)/100;
- let gw=0;document.querySelectorAll('#gold .row').forEach((el,i)=>{const r=S.gold[i],w=num(r.w)*r.k/24;gw+=w;el.querySelector('[data-v]').textContent=fmt(w*pg)});
- let sw=0;document.querySelectorAll('#silver .row').forEach((el,i)=>{const r=S.silver[i],w=num(r.w)*r.k/999;sw+=w;el.querySelector('[data-v]').textContent=fmt(w*ps)});
- const cash=S.cash.reduce((s,r)=>s+num(r.a)*(r.c=='USD'?pu:1),0);
+ const T=S.top.dv||today();
+ const nextDue=iso=>{let n=1,d;while((d=hAdd(iso,n))<=T&&n<200)n++;return d};
+ const P={g:{x:0,n:[]},s:{x:0,n:[]}};
+ const hawl=(el,r,val,pk)=>{const hb=el.querySelector('[data-hb]');if(!r.dv){hb.className='hb';hb.textContent='';return true}
+  const due=hAdd(r.dv,1),ok=due<=T;hb.className='hb '+(ok?'ok':'wait');hb.textContent=ok?'✓ اكتمل الحول الهجري':'⏳ يكتمل الحول في '+fH(due);
+  if(val>0)P[pk].n.push(ok?nextDue(r.dv):due);if(!ok)P[pk].x+=val;return ok};
+ let gw=0,gwA=0;document.querySelectorAll('#gold .row').forEach((el,i)=>{const r=S.gold[i],w=num(r.w)*r.k/24;gwA+=w;el.querySelector('[data-v]').textContent=fmt(w*pg);if(hawl(el,r,w*pg,'g'))gw+=w});
+ let sw=0,swA=0;document.querySelectorAll('#silver .row').forEach((el,i)=>{const r=S.silver[i],w=num(r.w)*r.k/999;swA+=w;el.querySelector('[data-v]').textContent=fmt(w*ps);if(hawl(el,r,w*ps,'s'))sw+=w});
+ let cash=0,cashA=0;document.querySelectorAll('#cash .row').forEach((el,i)=>{const r=S.cash[i],v=num(r.a)*(r.c=='USD'?pu:1);cashA+=v;if(hawl(el,r,v,'s'))cash+=v});
  const debt=S.debt.reduce((s,r)=>s+(r.s=='bad'?0:num(r.a)),0);
  const owe=$('deduct').checked?num($('owe').value):0;
  const gV=gw*pg,sV=sw*ps,gN=num($('nGold').value)*pg,sN=num($('nSilver').value)*ps,pool=sV+cash+debt-owe;
- $('gW').textContent=gw.toFixed(2);$('gV').textContent=fmt(gV);$('sW').textContent=sw.toFixed(2);$('sV').textContent=fmt(sV);$('cV').textContent=fmt(cash);$('dV').textContent=fmt(debt);
+ $('gW').textContent=gwA.toFixed(2);$('gV').textContent=fmt(gwA*pg);$('sW').textContent=swA.toFixed(2);$('sV').textContent=fmt(swA*ps);$('cV').textContent=fmt(cashA);
+ [['G',P.g],['S',P.s]].forEach(([k,q])=>{$('x'+k+'l').style.display=q.x>0?'':'none';$('x'+k).textContent=fmt(q.x);
+  const nd=q.n.sort()[0];$('d'+k).textContent=nd?'📅 موعد الزكاة القادم (لو فضل المال عند النصاب): '+both(nd):''});$('dV').textContent=fmt(debt);
  const gOk=gN>0&&gV>=gN,sOk=sN>0&&pool>=sN,zG=gOk?gV*rate:0,zS=sOk?pool*rate:0;
  $('rG').textContent=fmt(gV);$('rGN').textContent=fmt(gN);$('rS').textContent=fmt(pool);$('rSN').textContent=fmt(sN);
  $('mG').style.width=Math.min(100,gN?gV/gN*100:0)+'%';$('mS').style.width=Math.min(100,sN?Math.max(0,pool)/sN*100:0)+'%';
@@ -287,7 +335,7 @@ function calc(){
  save();
 }
 function count(el,to){const from=count.v||0;count.v=to;const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e);if(p<1)requestAnimationFrame(f)})(t0)}
-const FIELDS=['pGold','pSilver','pUsd','date','nGold','nSilver','rate','owe'];
+const FIELDS=['pGold','pSilver','pUsd','nGold','nSilver','rate','owe'];
 function save(){const o={S,manual:$('manual').checked,deduct:$('deduct').checked,src:$('src').textContent};FIELDS.forEach(f=>o[f]=$(f).value);try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
 async function fetchPrices(){
  const b=$('fetchBtn');b.disabled=true;b.textContent='⟳ جاري الجلب...';
@@ -305,10 +353,10 @@ $('reset').onclick=()=>{if(confirm('مسح كل البيانات؟')){try{localS
 // init
 let o={};try{o=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 FIELDS.forEach(f=>{if(o[f]!=null)$(f).value=o[f]});
-if(!$('date').value)$('date').valueAsDate=new Date();
 $('deduct').checked=o.deduct!==false;$('manual').checked=!!o.manual;$('src').textContent=o.src||'';
 Object.assign(S,o.S||{gold:[{...DEF.gold}],silver:[{...DEF.silver}],cash:[{...DEF.cash}],debt:[]});
-['gold','silver','cash','debt'].forEach(render);
+if(!S.top||!S.top.dv)S.top={dc:'g',dv:today()};
+renderTop();['gold','silver','cash','debt'].forEach(render);
 if(!o.manual)fetchPrices();
 // coin edge: solid cylinder of thin segments
 (function(){const c=$('coin'),N=48,R=c.offsetWidth/2,w=2*Math.PI*R/N+.6;for(let i=0;i<N;i++){const s=document.createElement('i');s.className='seg';s.style.width=w+'px';s.style.margin=`-5px 0 0 ${-w/2}px`;s.style.transform=`rotateZ(${i*360/N}deg) translateY(${-(R-.5)}px) rotateX(90deg)`;c.prepend(s)}})();
