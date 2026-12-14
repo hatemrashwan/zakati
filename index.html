@@ -350,13 +350,16 @@ document.body.classList.add('bg'+(new URLSearchParams(location.search).get('bg')
 const showDate=()=>{const v=$('date').value;if(!v)return;const d=new Date(v+'T00:00:00Z');$('dcG').textContent=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});$('dcH').textContent=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(d)};
 $('dateChip').onclick=()=>{const i=$('date');try{i.showPicker()}catch(e){i.focus();i.click()}};$('dateChip').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();$('dateChip').click()}};
 $('date').addEventListener('change',()=>{showDate();calc()});showDate();
-const toast=m=>{let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.append(t)}t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)};
+const toast=(m,d=2200)=>{let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.append(t)}t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),d)};
 document.querySelectorAll('[data-share]').forEach(b=>b.onclick=async()=>{const d={title:'زَكَاتِي',text:'🌙 احسب زكاتك مجانًا مع «زكاتي»\nذهب وفضة ونقد بأسعار اليوم، في أقل من دقيقة، وبياناتك بتفضل على جهازك.',url:location.origin+'/'};
  if(navigator.share){try{await navigator.share(d)}catch(e){}return}
  try{await navigator.clipboard.writeText(d.text+'\n'+d.url);toast('✓ اتنسخ رابط الموقع')}catch(e){prompt('انسخ الرابط:',d.url)}});
 $('moon').onclick=$('sun').onclick=()=>document.body.classList.toggle('day');
 const stamp=()=>$('ptime').textContent='تاريخ ووقت الحساب: '+new Date().toLocaleString('ar-EG',{dateStyle:'full',timeStyle:'short'});
-window.addEventListener('beforeprint',stamp);$('printBtn').onclick=()=>{stamp();print()};
+window.addEventListener('beforeprint',stamp);$('printBtn').onclick=()=>{stamp();let ok=false;const f=()=>{ok=true};window.addEventListener('beforeprint',f);
+ const fail=()=>toast('المتصفح ده مش بيفتح نافذة الطباعة. افتح الموقع في Chrome أو Safari واضغط الزرار تاني.',6000);
+ try{window.print()}catch(e){window.removeEventListener('beforeprint',f);fail();return}
+ setTimeout(()=>{window.removeEventListener('beforeprint',f);if(!ok&&document.visibilityState=='visible')fail()},1500)};
 ping({t:'visit'});
 // sparks + reveal
 const NS=document.body.classList.contains('bg1')?40:18;for(let i=0;i<NS;i++){const s=document.createElement('i');if(i%5==0)s.className='big';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*90+'%';s.style.animationDuration=(NS>18?1.6+Math.random()*2.4:4+Math.random()*5)+'s';s.style.animationDelay=-Math.random()*4+'s';$('sparks').appendChild(s)}
