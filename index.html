@@ -287,7 +287,7 @@ document.addEventListener('input',e=>{
  calc();
 });
 // ---- anonymous stats (no amounts ever sent) ----
-const STATS_URL='';
+const STATS_URL='https://script.google.com/macros/s/AKfycbz6GIjOvfBp3YE-TG6I32rT254Snn3khGKfbgg26JPzbOI1rxoyTo46lMGEGT4C/exec';
 const vid=(()=>{try{let v=localStorage.getItem('zakati-vid');if(!v){v=Math.random().toString(36).slice(2,12);localStorage.setItem('zakati-vid',v)}return v}catch(e){return ''}})();
 const ping=o=>{if(!STATS_URL)return;try{fetch(STATS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...o,v:vid,m:/Mobi|Android/i.test(navigator.userAgent)})})}catch(e){}};
 let tr={last:'',n:0,tm:0};
