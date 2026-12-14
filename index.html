@@ -257,7 +257,7 @@ body.bg3 .rays{display:block}
 <p class="note">الذهب يُقارَن بنصاب الذهب وحده، والفضة والنقد والديون تُقارَن بنصاب الفضة، ولا يُضمّ أحد الوعاءين للآخر. تجب الزكاة إذا بلغ الوعاء نصابه وحال عليه الحول الهجري. حليّ الاستعمال الشخصي محل خلاف بين الفقهاء، فأدخلها فقط إن كنت ترى وجوب زكاتها. هذه أداة حسابية ولا تغني عن سؤال جهة الفتوى المعتمدة.</p>
 </section>
 </main>
-<footer>زَكَاتِي · مجاني لكل المسلمين · بياناتك محفوظة على جهازك فقط</footer>
+<footer>زَكَاتِي · مجاني لكل المسلمين · أرقامك محفوظة على جهازك فقط، وبنسجّل بس عدد الزيارات وهل بلغ النصاب من غير أي مبالغ</footer>
 
 <script>
 const $=id=>document.getElementById(id),OZ=31.1034768,KEY='zakati-v1';
@@ -286,6 +286,12 @@ document.addEventListener('input',e=>{
  if(['pGold','pSilver','pUsd'].includes(e.target.id))$('manual').checked=true;
  calc();
 });
+// ---- anonymous stats (no amounts ever sent) ----
+const STATS_URL='';
+const vid=(()=>{try{let v=localStorage.getItem('zakati-vid');if(!v){v=Math.random().toString(36).slice(2,12);localStorage.setItem('zakati-vid',v)}return v}catch(e){return ''}})();
+const ping=o=>{if(!STATS_URL)return;try{fetch(STATS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...o,v:vid,m:/Mobi|Android/i.test(navigator.userAgent)})})}catch(e){}};
+let tr={last:'',n:0,tm:0};
+function track(has,g,s){if(!has)return;clearTimeout(tr.tm);tr.tm=setTimeout(()=>{const k=g+'|'+s;if(k==tr.last||tr.n>=3)return;tr.last=k;tr.n++;ping({t:'result',g,s})},6000)}
 function calc(){
  const pg=num($('pGold').value),ps=num($('pSilver').value),pu=num($('pUsd').value),rate=num($('rate').value)/100;
  let gw=0;document.querySelectorAll('#gold .row').forEach((el,i)=>{const r=S.gold[i],w=num(r.w)*r.k/24;gw+=w;el.querySelector('[data-v]').textContent=fmt(w*pg)});
@@ -303,6 +309,7 @@ function calc(){
  $('zG').textContent=fmt(zG);$('zS').textContent=fmt(zS);
  count($('tot'),zG+zS);
  $('status').textContent=!(gN&&sN)?'أدخل الأسعار أولًا':gOk&&sOk?'بلغ الذهب والفضة/النقد النصاب':gOk?'الذهب فقط بلغ النصاب':sOk?'الفضة والنقد فقط بلغا النصاب':'لم يبلغ النصاب';
+ track(gN>0&&sN>0&&(gV>0||pool>0),gOk,sOk);
  const win=gOk||sOk,c=$('coin');if(win&&!calc.w){c.classList.remove('win');void c.offsetWidth;c.classList.add('win')}calc.w=win;
  save();
 }
@@ -350,6 +357,7 @@ document.querySelectorAll('[data-share]').forEach(b=>b.onclick=async()=>{const d
 $('moon').onclick=$('sun').onclick=()=>document.body.classList.toggle('day');
 const stamp=()=>$('ptime').textContent='تاريخ ووقت الحساب: '+new Date().toLocaleString('ar-EG',{dateStyle:'full',timeStyle:'short'});
 window.addEventListener('beforeprint',stamp);$('printBtn').onclick=()=>{stamp();print()};
+ping({t:'visit'});
 // sparks + reveal
 const NS=document.body.classList.contains('bg1')?40:18;for(let i=0;i<NS;i++){const s=document.createElement('i');if(i%5==0)s.className='big';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*90+'%';s.style.animationDuration=(NS>18?1.6+Math.random()*2.4:4+Math.random()*5)+'s';s.style.animationDelay=-Math.random()*4+'s';$('sparks').appendChild(s)}
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.08});
